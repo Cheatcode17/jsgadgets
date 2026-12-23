@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-red: #D9141C;
+    --brand-red-dark: #B00E15;
+    --brand-blue: #1E6FE0;
+    --brand-blue-light: #5DB4F5;
+    --brand-navy: #0A1230;
+    --brand-white: #FFFFFF;
+    --surface-light: #F4F7FC;
+    --text-muted: #5B6478;
+
+    --brand-red-hsl: 358 83% 46%;
+    --brand-red-dark-hsl: 358 85% 37%;
+    --brand-blue-hsl: 217 76% 50%;
+    --brand-blue-light-hsl: 205 87% 66%;
+    --brand-navy-hsl: 227 65% 11%;
+    --surface-light-hsl: 220 57% 97%;
+    --text-muted-hsl: 221 13% 41%;
+
+    --background: 0 0% 100%;
+    --foreground: var(--brand-navy-hsl);
+    --card: 0 0% 100%;
+    --card-foreground: var(--brand-navy-hsl);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--brand-navy-hsl);
+    --primary: var(--brand-red-hsl);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--brand-blue-hsl);
+    --secondary-foreground: 0 0% 100%;
+    --muted: var(--surface-light-hsl);
+    --muted-foreground: var(--text-muted-hsl);
+    --accent: var(--brand-blue-light-hsl);
+    --accent-foreground: var(--brand-navy-hsl);
+    --destructive: var(--brand-red-hsl);
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 24% 88%;
+    --input: 220 24% 88%;
+    --ring: var(--brand-blue-hsl);
+    --radius: 0.875rem;
+
+    --font-heading: 'Oswald', sans-serif;
+    --font-accent: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    --sidebar-background: var(--brand-navy-hsl);
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: var(--brand-red-hsl);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--brand-blue-hsl);
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 227 45% 24%;
+    --sidebar-ring: var(--brand-blue-light-hsl);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-blue-light) var(--surface-light);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    min-height: 100vh;
+    background-color: var(--brand-white);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    text-transform: uppercase;
+    line-height: 1.12;
+  }
+
+  ::selection {
+    background: var(--brand-red);
+    color: var(--brand-white);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
+
+  a, button, input, textarea, select {
+    transition-duration: 180ms;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card border border-border rounded-2xl shadow-sm;
+  }
+  .brand-hero {
+    background: linear-gradient(120deg, var(--brand-navy), var(--brand-blue));
+    color: var(--brand-white);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

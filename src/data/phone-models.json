@@ -1,0 +1,15 @@
+[
+  { "model_key": "iphone-7", "display_name": "iPhone 7", "image_path": "iphone-7.webp", "sort_order": 1 },
+  { "model_key": "iphone-xr", "display_name": "iPhone XR", "image_path": "iphone-xr.webp", "sort_order": 2 },
+  { "model_key": "iphone-11", "display_name": "iPhone 11", "image_path": "iphone-11.webp", "sort_order": 3 },
+  { "model_key": "iphone-11-pro", "display_name": "iPhone 11 Pro", "image_path": "iphone-11-pro.webp", "sort_order": 4 },
+  { "model_key": "iphone-11-pro-max", "display_name": "iPhone 11 Pro Max", "image_path": "iphone-11-pro-max.webp", "sort_order": 5 },
+  { "model_key": "iphone-12", "display_name": "iPhone 12", "image_path": "iphone-12.webp", "sort_order": 6 },
+  { "model_key": "iphone-12-pro", "display_name": "iPhone 12 Pro", "image_path": "iphone-12-pro.webp", "sort_order": 7 },
+  { "model_key": "iphone-12-pro-max", "display_name": "iPhone 12 Pro Max", "image_path": "iphone-12-pro-max.webp", "sort_order": 8 },
+  { "model_key": "iphone-13", "display_name": "iPhone 13", "image_path": "iphone-13.webp", "sort_order": 9 },
+  { "model_key": "iphone-13-pro", "display_name": "iPhone 13 Pro", "image_path": "iphone-13-pro.webp", "sort_order": 10 },
+  { "model_key": "iphone-14", "display_name": "iPhone 14", "image_path": "iphone-14.webp", "sort_order": 11 },
+  { "model_key": "iphone-14-pro", "display_name": "iPhone 14 Pro", "image_path": "iphone-14-pro.webp", "sort_order": 12 },
+  { "model_key": "iphone-14-pro-max", "display_name": "iPhone 14 Pro Max", "image_path": "iphone-14-pro-max.webp", "sort_order": 13 }
+]
