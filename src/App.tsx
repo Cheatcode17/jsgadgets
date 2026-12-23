@@ -30,35 +30,60 @@ const MetadataUpdater = () => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = siteContent.siteTitle;
+    const routeMetadata: Record<string, { title: string; description: string }> = {
+      "/": { title: siteContent.siteTitle, description: siteContent.metaDescription },
+      "/shop": {
+        title: "Shop Phones, Laptops & Accessories | Johnson Gadgets",
+        description: "Browse phones, laptops, audio gear, and everyday tech from Johnson Gadgets in Lagos, Nigeria.",
+      },
+      "/about": {
+        title: "About Johnson Gadgets | Lagos, Nigeria",
+        description: "Learn about Johnson Gadgets and find technology for everyday life, from phones and laptops to audio and useful accessories.",
+      },
+      "/contact": {
+        title: "Contact Johnson Gadgets | Lagos, Nigeria",
+        description: "Contact the Johnson Gadgets team in Lagos to ask about product availability, delivery, and your order.",
+      },
+      "/blog": {
+        title: "Tech Journal | Johnson Gadgets",
+        description: "Read the latest updates and articles from Johnson Gadgets in Lagos, Nigeria.",
+      },
+    };
+    const metadata = routeMetadata[location.pathname] ?? {
+      title: siteContent.siteTitle,
+      description: siteContent.metaDescription,
+    };
+    const canonicalUrl = `${window.location.origin}${location.pathname}`;
+    const isPrivatePage = ["/admin", "/cart", "/checkout", "/wishlist", "/compare"].includes(location.pathname);
+
+    document.title = metadata.title;
 
     const existingMeta = document.querySelector('meta[name="description"]');
     if (existingMeta) {
-      existingMeta.setAttribute("content", siteContent.metaDescription);
+      existingMeta.setAttribute("content", metadata.description);
     } else {
       const meta = document.createElement("meta");
       meta.name = "description";
-      meta.content = siteContent.metaDescription;
+      meta.content = metadata.description;
       document.head.appendChild(meta);
     }
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute("content", siteContent.siteTitle);
-    }
-
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute("content", siteContent.metaDescription);
-    }
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", metadata.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", metadata.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
+    document.querySelector('meta[property="og:image"]')?.setAttribute("content", `${window.location.origin}/og-image.jpg`);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", metadata.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", metadata.description);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute("content", `${window.location.origin}/og-image.jpg`);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", isPrivatePage ? "noindex, nofollow" : "index, follow, max-image-preview:large");
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute("href", `${window.location.origin}${location.pathname}`);
+      canonical.setAttribute("href", canonicalUrl);
     } else {
       const link = document.createElement("link");
       link.rel = "canonical";
-      link.href = `${window.location.origin}${location.pathname}`;
+      link.href = canonicalUrl;
       document.head.appendChild(link);
     }
   }, [location.pathname, siteContent]);
