@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Search, X, Clock } from "lucide-react";
 import { useSiteData } from "@/contexts/SiteDataContext";
+import { matchesProductSearch } from "@/data/products";
 import { formatCurrency } from "@/lib/currency";
 import ProductImage from "@/components/ProductImage";
 
 const SmartSearch = () => {
   const { products } = useSiteData();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
@@ -25,11 +27,7 @@ const SmartSearch = () => {
 
   const normalizedQuery = query.toLowerCase().trim();
   const results = normalizedQuery.length > 0
-    ? products.filter((p) =>
-        p.name.toLowerCase().includes(normalizedQuery) ||
-        p.brand.toLowerCase().includes(normalizedQuery) ||
-        p.category.toLowerCase().includes(normalizedQuery)
-      ).slice(0, 6)
+    ? products.filter((product) => matchesProductSearch(product, normalizedQuery)).slice(0, 6)
     : [];
 
   const brandSuggestions = normalizedQuery.length > 0
@@ -46,10 +44,27 @@ const SmartSearch = () => {
     localStorage.setItem("jg-recent-searches", JSON.stringify(updated));
   };
 
+  const handleSearchSubmit = (term: string) => {
+    const trimmedTerm = term.trim();
+    if (!trimmedTerm) return;
+    saveSearch(trimmedTerm);
+    setOpen(false);
+    setQuery("");
+    navigate(`/shop?query=${encodeURIComponent(trimmedTerm)}`);
+  };
+
   return (
     <div ref={ref} className="relative">
-      <div className="flex items-center gap-2 bg-muted/60 backdrop-blur-sm border border-border rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-primary/50 transition-all w-48 lg:w-72">
-        <Search className="h-4 w-4 text-muted-foreground shrink-0" />
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          handleSearchSubmit(query);
+        }}
+        className="flex items-center gap-2 bg-muted/60 backdrop-blur-sm border border-border rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-primary/50 transition-all w-48 lg:w-72"
+      >
+        <button type="submit" aria-label="Search" className="shrink-0 text-muted-foreground hover:text-foreground">
+          <Search className="h-4 w-4" />
+        </button>
         <input
           type="text"
           placeholder="Search gadgets..."
@@ -59,11 +74,11 @@ const SmartSearch = () => {
           className="bg-transparent text-foreground placeholder:text-muted-foreground text-sm w-full outline-none"
         />
         {query && (
-          <button onClick={() => { setQuery(""); setOpen(false); }} className="text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={() => { setQuery(""); setOpen(false); }} className="text-muted-foreground hover:text-foreground">
             <X className="h-3.5 w-3.5" />
           </button>
         )}
-      </div>
+      </form>
 
       {open && (query.length > 0 || recentSearches.length > 0) && (
         <div className="absolute left-0 right-0 top-full z-50 mt-2 min-w-[min(300px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-brand-white shadow-xl animate-scale-in">
@@ -71,7 +86,7 @@ const SmartSearch = () => {
             <div className="p-3">
               <p className="text-xs text-muted-foreground font-medium mb-2 flex items-center gap-1"><Clock className="h-3 w-3" /> Recent Searches</p>
               {recentSearches.map((s) => (
-                <button key={s} onClick={() => { setQuery(s); saveSearch(s); }}
+                <button type="button" key={s} onClick={() => { setQuery(s); saveSearch(s); }}
                   className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-foreground transition-colors hover:bg-muted/50 hover:text-brand-blue">{s}</button>
               ))}
             </div>

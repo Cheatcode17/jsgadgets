@@ -1,8 +1,8 @@
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Gamepad2, Headphones, Laptop, Package, SlidersHorizontal, Smartphone, Sun, TabletSmartphone, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import { getCatalogCategories } from "@/data/products";
+import { getCatalogCategories, matchesProductSearch } from "@/data/products";
 import { useSiteData } from "@/contexts/SiteDataContext";
 import { Button } from "@/components/ui/button";
 
@@ -24,13 +24,20 @@ const Shop = () => {
   const [searchParams] = useSearchParams();
   const initCategory = searchParams.get("category") || "";
   const initBrand = searchParams.get("brand") || "";
+  const initQuery = searchParams.get("query") || "";
   const dealsOnly = searchParams.get("deals") === "true";
   const [selectedCategory, setSelectedCategory] = useState(initCategory);
   const [selectedBrand, setSelectedBrand] = useState(initBrand);
+  const [search, setSearch] = useState(initQuery);
   const [priceRange, setPriceRange] = useState([0, 5000000]);
   const [sortBy, setSortBy] = useState("Default");
   const [showFilters, setShowFilters] = useState(false);
-  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    setSelectedCategory(searchParams.get("category") || "");
+    setSelectedBrand(searchParams.get("brand") || "");
+    setSearch(searchParams.get("query") || "");
+  }, [searchParams]);
 
   const filtered = useMemo(() => {
     const result = products.filter((p) => {
@@ -38,7 +45,7 @@ const Shop = () => {
       if (selectedBrand && p.brand !== selectedBrand) return false;
       if (dealsOnly && !p.originalPrice) return false;
       if (p.price < priceRange[0] || p.price > priceRange[1]) return false;
-      if (search && !p.name.toLowerCase().includes(search.toLowerCase())) return false;
+      if (search && !matchesProductSearch(p, search)) return false;
       return true;
     });
 

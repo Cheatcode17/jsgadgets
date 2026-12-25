@@ -81,6 +81,7 @@ const AdminDashboard = () => {
   const [variantStorageInput, setVariantStorageInput] = useState("");
   const [variantColorInput, setVariantColorInput] = useState("");
   const [productPhotoFile, setProductPhotoFile] = useState<File | null>(null);
+  const [productPhotoFiles, setProductPhotoFiles] = useState<File[]>([]);
   const [productPhotoPreview, setProductPhotoPreview] = useState("");
   const isIPhone = isIPhoneProduct({ name: formState.name, category: formState.category });
   const expectedModelKey = isIPhone ? getPhoneModelKeyForName(formState.name) : null;
@@ -284,6 +285,7 @@ const AdminDashboard = () => {
   const handleOpenAdd = () => {
     setEditingId(null);
     setProductPhotoFile(null);
+    setProductPhotoFiles([]);
     setVariantStorageInput("");
     setVariantColorInput("");
     setFormState(emptyProductForm);
@@ -342,34 +344,53 @@ const AdminDashboard = () => {
     try {
       let unitPhotoPath = formState.unitPhotoPath || null;
       let productImage = formState.image || "/placeholder.svg";
-      if (productPhotoFile) {
-        const extension = productPhotoFile.name.split(".").pop()?.toLowerCase();
-        const contentType = productPhotoFile.type || ({
+      let galleryImages = Array.isArray(formState.images) ? [...formState.images] : [];
+
+      const selectedPhotos = productPhotoFiles.length > 0
+        ? productPhotoFiles
+        : productPhotoFile
+          ? [productPhotoFile]
+          : [];
+
+      for (const photo of selectedPhotos) {
+        const extension = photo.name.split(".").pop()?.toLowerCase();
+        const contentType = photo.type || ({
           webp: "image/webp",
           jpg: "image/jpeg",
           jpeg: "image/jpeg",
           png: "image/png",
         } as Record<string, string>)[extension || ""];
         if (!contentType || !["image/webp", "image/jpeg", "image/png"].includes(contentType)) {
-          throw new Error("Choose a WebP, JPEG, or PNG product photo");
+          throw new Error("Choose only WebP, JPEG, or PNG product photos");
         }
 
         const uploadResponse = await fetch("/api/admin/product-images", {
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": contentType },
-          body: productPhotoFile,
+          body: photo,
         });
         const uploadResult = await uploadResponse.json();
-        if (!uploadResponse.ok) throw new Error(uploadResult.error || "Could not upload the product photo");
-        if (isIPhone) unitPhotoPath = uploadResult.imagePath;
-        else productImage = uploadResult.imagePath;
+        if (!uploadResponse.ok) throw new Error(uploadResult.error || "Could not upload the product photos");
+
+        if (isIPhone) {
+          if (!unitPhotoPath) unitPhotoPath = uploadResult.imagePath;
+        } else if (productImage === "/placeholder.svg" || galleryImages.length === 0) {
+          productImage = uploadResult.imagePath;
+        }
+
+        if (!galleryImages.includes(uploadResult.imagePath)) {
+          galleryImages.push(uploadResult.imagePath);
+        }
       }
+
+      if (galleryImages.length === 0) galleryImages = productImage && productImage !== "/placeholder.svg" ? [productImage] : [];
 
       const cleanedProduct: Product = {
         ...formState,
         id: formState.id || `prod-${Date.now()}`,
         image: productImage,
+        images: galleryImages,
         modelKey: expectedModelKey ? formState.modelKey : null,
         unitPhotoPath: isIPhone ? unitPhotoPath : null,
         price: Number(formState.price) || 0,
@@ -734,11 +755,16 @@ const AdminDashboard = () => {
                     </div>
                     <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-blue px-3 py-2 text-center text-sm font-medium text-brand-white transition-colors hover:bg-brand-blue/90">
                       <ImagePlus className="h-4 w-4" />
-                      {productPhotoFile ? "Choose a different photo" : editingId ? "Upload or replace photo" : "Choose product photo"}
+                      {productPhotoFiles.length > 0 || productPhotoFile ? "Choose different photos" : editingId ? "Upload or replace photos" : "Choose product photos"}
                       <input
                         type="file"
+                        multiple
                         accept=".webp,.jpg,.jpeg,.png,image/webp,image/jpeg,image/png"
-                        onChange={(event) => setProductPhotoFile(event.target.files?.[0] || null)}
+                        onChange={(event) => {
+                          const files = Array.from(event.target.files || []);
+                          setProductPhotoFiles(files);
+                          setProductPhotoFile(files[0] || null);
+                        }}
                         className="sr-only"
                       />
                     </label>

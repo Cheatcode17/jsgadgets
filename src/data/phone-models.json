@@ -1,6 +1,6 @@
 [
   { "model_key": "iphone-7", "display_name": "iPhone 7", "image_path": "pexels/iphone-7.jpg", "sort_order": 1 },
-  { "model_key": "iphone-xr", "display_name": "iPhone XR", "image_path": "iphone-xr.webp", "sort_order": 2 },
+  { "model_key": "iphone-xr", "display_name": "iPhone XR", "image_path": "pexels/iphone-14-pro-max.jpg", "sort_order": 2 },
   { "model_key": "iphone-11", "display_name": "iPhone 11", "image_path": "iphone-11.webp", "sort_order": 3 },
   { "model_key": "iphone-11-pro", "display_name": "iPhone 11 Pro", "image_path": "iphone-11-pro.webp", "sort_order": 4 },
   { "model_key": "iphone-11-pro-max", "display_name": "iPhone 11 Pro Max", "image_path": "iphone-11-pro-max.webp", "sort_order": 5 },
@@ -9,10 +9,17 @@
   { "model_key": "iphone-12-pro-max", "display_name": "iPhone 12 Pro Max", "image_path": "iphone-12-pro-max.webp", "sort_order": 8 },
   { "model_key": "iphone-13", "display_name": "iPhone 13", "image_path": "iphone-13.webp", "sort_order": 9 },
   { "model_key": "iphone-13-pro", "display_name": "iPhone 13 Pro", "image_path": "iphone-13-pro.webp", "sort_order": 10 },
-  { "model_key": "iphone-14", "display_name": "iPhone 14", "image_path": "iphone-14.webp", "sort_order": 11 },
-  { "model_key": "iphone-14-pro", "display_name": "iPhone 14 Pro", "image_path": "iphone-14-pro.webp", "sort_order": 12 },
+  { "model_key": "iphone-14", "display_name": "iPhone 14", "image_path": "pexels/iphone-14-pro-max.jpg", "sort_order": 11 },
+  { "model_key": "iphone-14-pro", "display_name": "iPhone 14 Pro", "image_path": "pexels/iphone-14-pro-max.jpg", "sort_order": 12 },
   { "model_key": "iphone-14-pro-max", "display_name": "iPhone 14 Pro Max", "image_path": "pexels/iphone-14-pro-max.jpg", "sort_order": 13 },
-  { "model_key": "iphone-15-pro-max", "display_name": "iPhone 15 Pro Max", "image_path": "pexels/iphone-15-pro-max.jpg", "sort_order": 14 },
-  { "model_key": "iphone-16", "display_name": "iPhone 16", "image_path": "pexels/iphone-16.jpg", "sort_order": 15 },
-  { "model_key": "iphone-17-pro", "display_name": "iPhone 17 Pro", "image_path": "pexels/iphone-17-pro.jpg", "sort_order": 16 }
+  { "model_key": "iphone-15", "display_name": "iPhone 15", "image_path": "pexels/iphone-15-pro-max.jpg", "sort_order": 14 },
+  { "model_key": "iphone-15-plus", "display_name": "iPhone 15 Plus", "image_path": "pexels/iphone-15-pro-max.jpg", "sort_order": 15 },
+  { "model_key": "iphone-15-pro", "display_name": "iPhone 15 Pro", "image_path": "pexels/iphone-15-pro-max.jpg", "sort_order": 16 },
+  { "model_key": "iphone-15-pro-max", "display_name": "iPhone 15 Pro Max", "image_path": "pexels/iphone-15-pro-max.jpg", "sort_order": 17 },
+  { "model_key": "iphone-16", "display_name": "iPhone 16", "image_path": "pexels/iphone-16.jpg", "sort_order": 18 },
+  { "model_key": "iphone-16-plus", "display_name": "iPhone 16 Plus", "image_path": "pexels/iphone-16.jpg", "sort_order": 19 },
+  { "model_key": "iphone-16-pro-max", "display_name": "iPhone 16 Pro Max", "image_path": "pexels/iphone-16.jpg", "sort_order": 20 },
+  { "model_key": "iphone-17-pro", "display_name": "iPhone 17 Pro", "image_path": "pexels/iphone-17-pro.jpg", "sort_order": 21 },
+  { "model_key": "iphone-17-pro-max", "display_name": "iPhone 17 Pro Max", "image_path": "pexels/iphone-17-pro.jpg", "sort_order": 22 },
+  { "model_key": "iphone-air", "display_name": "iPhone Air", "image_path": "pexels/iphone-17-pro.jpg", "sort_order": 23 }
 ]

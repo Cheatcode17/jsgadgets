@@ -6,6 +6,7 @@ export interface Product {
   price: number;
   originalPrice?: number;
   image: string;
+  images?: string[];
   modelKey?: string | null;
   unitPhotoPath?: string | null;
   rating: number;
@@ -26,6 +27,7 @@ export interface ProductVariant {
   price: number;
   originalPrice?: number;
   image?: string;
+  images?: string[];
   unitPhotoPath?: string | null;
   inStock: boolean;
 }
@@ -90,3 +92,37 @@ export const testimonials = [
   { name: "Sarah Williams", text: "Great customer service. They helped me pick the right laptop without trying to upsell me.", rating: 5, avatar: "SW" },
   { name: "Michael Brown", text: "Fair prices, genuine products, and checkout was painless. I keep coming back.", rating: 4, avatar: "MB" },
 ];
+
+export function normalizeSearchText(value: unknown): string {
+  return String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+export function matchesProductSearch(product: Product, query: string): boolean {
+  const normalizedQuery = normalizeSearchText(query);
+  if (!normalizedQuery) return true;
+
+  const variantText = (product.variants || []).flatMap((variant) => [
+    ...Object.values(variant.options || {}),
+    variant.price,
+    variant.originalPrice,
+  ]);
+
+  const searchableText = normalizeSearchText([
+    product.name,
+    product.brand,
+    product.category,
+    product.description,
+    product.variantBaseName,
+    ...Object.keys(product.specs || {}).flatMap((key) => [key, product.specs[key]]),
+    ...variantText,
+  ].filter((value) => value !== null && value !== undefined).join(" "));
+
+  const queryTerms = normalizedQuery.split(" ").filter(Boolean);
+  return queryTerms.every((term) => searchableText.includes(term));
+}

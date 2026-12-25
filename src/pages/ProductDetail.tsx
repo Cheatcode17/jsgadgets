@@ -25,6 +25,7 @@ const ProductDetail = () => {
   const { addToComparison, isInComparison } = useComparison();
   const { recentItems, addViewed } = useRecentlyViewed();
   const [selectedVariantId, setSelectedVariantId] = useState("");
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const variants = product?.variants ?? [];
   const defaultVariant = variants.find((variant) => variant.inStock) ?? variants[0];
   const selectedVariant = variants.find((variant) => variant.id === selectedVariantId) ?? defaultVariant;
@@ -39,6 +40,8 @@ const ProductDetail = () => {
   useEffect(() => {
     setSelectedVariantId(defaultVariant?.id || "");
   }, [product?.id, defaultVariant?.id]);
+
+  useEffect(() => setSelectedImageIndex(0), [product?.id]);
 
   if (!product) {
     return (
@@ -56,6 +59,12 @@ const ProductDetail = () => {
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
   const recentFiltered = recentItems.filter((p) => p.id !== product.id).slice(0, 4);
   const displayProduct = selectedProduct || product;
+  const galleryImages = [...new Set([
+    ...(displayProduct.images || []),
+    displayProduct.unitPhotoPath,
+    displayProduct.image,
+  ].filter((image): image is string => Boolean(image) && image !== "/placeholder.svg"))];
+  const selectedGalleryImage = galleryImages[selectedImageIndex] || galleryImages[0] || displayProduct.image || "/placeholder.svg";
   const discount = displayProduct.originalPrice
     ? Math.round((1 - displayProduct.price / displayProduct.originalPrice) * 100)
     : 0;
@@ -91,8 +100,17 @@ const ProductDetail = () => {
           <ScrollReveal>
             <div className="overflow-hidden rounded-2xl border border-border bg-surface-light p-3 shadow-sm">
               <div className="overflow-hidden rounded-xl">
-                <ProductImage product={displayProduct} className="aspect-square h-full max-h-[640px] w-full object-contain" />
+                <img src={selectedGalleryImage} alt={`${displayProduct.name} product view ${selectedImageIndex + 1}`} className="aspect-square h-full max-h-[640px] w-full object-contain" />
               </div>
+              {galleryImages.length > 1 && (
+                <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5">
+                  {galleryImages.map((image, index) => (
+                    <button key={image} type="button" aria-label={`View image ${index + 1}`} aria-pressed={selectedImageIndex === index} onClick={() => setSelectedImageIndex(index)} className={`aspect-square overflow-hidden rounded-lg border-2 bg-brand-white p-1 ${selectedImageIndex === index ? "border-brand-blue" : "border-transparent hover:border-brand-blue/40"}`}>
+                      <img src={image} alt="" className="h-full w-full object-contain" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </ScrollReveal>
 
