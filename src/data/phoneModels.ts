@@ -28,5 +28,7 @@ export function isIPhoneProduct(product: { name: string; category: string }): bo
 
 export function getPhoneModelImagePath(modelKey?: string | null): string | null {
   const model = phoneModels.find((entry) => entry.model_key === modelKey);
-  return model ? `/phone-images/${model.image_path}` : null;
+  if (!model) return null;
+  if (model.image_path.startsWith("/")) return model.image_path;
+  return `/phone-images/${model.image_path}`;
 }

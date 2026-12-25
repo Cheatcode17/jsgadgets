@@ -6,7 +6,7 @@
       "brand": "Apple",
       "category": "Phones",
       "price": 205000,
-      "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+      "image": "/placeholder.svg",
       "modelKey": "iphone-xr",
       "unitPhotoPath": null,
       "rating": 0,
@@ -39,7 +39,7 @@
           },
           "price": 205000,
           "originalPrice": 205000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -50,7 +50,7 @@
           },
           "price": 250000,
           "originalPrice": 250000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -94,7 +94,7 @@
       "category": "Phones",
       "price": 500000,
       "originalPrice": 500000,
-      "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -113,7 +113,7 @@
           },
           "price": 500000,
           "originalPrice": 500000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -124,7 +124,7 @@
           },
           "price": 550000,
           "originalPrice": 550000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -135,7 +135,7 @@
           },
           "price": 580000,
           "originalPrice": 580000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -148,7 +148,7 @@
       "category": "Phones",
       "price": 700000,
       "originalPrice": 700000,
-      "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -167,7 +167,7 @@
           },
           "price": 700000,
           "originalPrice": 700000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -178,7 +178,7 @@
           },
           "price": 750000,
           "originalPrice": 750000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -234,7 +234,7 @@
       "category": "Phones",
       "price": 700000,
       "originalPrice": 700000,
-      "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -253,7 +253,7 @@
           },
           "price": 700000,
           "originalPrice": 700000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -264,7 +264,7 @@
           },
           "price": 750000,
           "originalPrice": 750000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -277,7 +277,7 @@
       "category": "Phones",
       "price": 780000,
       "originalPrice": 780000,
-      "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -296,7 +296,7 @@
           },
           "price": 780000,
           "originalPrice": 780000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -309,7 +309,7 @@
       "category": "Phones",
       "price": 850000,
       "originalPrice": 850000,
-      "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -328,7 +328,7 @@
           },
           "price": 850000,
           "originalPrice": 850000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -339,7 +339,7 @@
           },
           "price": 950000,
           "originalPrice": 950000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -463,7 +463,7 @@
       "category": "Phones",
       "price": 1250000,
       "originalPrice": 1250000,
-      "image": "/phone-images/pexels/iphone-16.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -482,7 +482,7 @@
           },
           "price": 1250000,
           "originalPrice": 1250000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -495,7 +495,7 @@
       "category": "Phones",
       "price": 1200000,
       "originalPrice": 1850000,
-      "image": "/phone-images/pexels/iphone-17-pro.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -515,7 +515,7 @@
           },
           "price": 1850000,
           "originalPrice": 1850000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -527,7 +527,7 @@
           },
           "price": 1200000,
           "originalPrice": 1200000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -539,7 +539,7 @@
           },
           "price": 1250000,
           "originalPrice": 1250000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -551,7 +551,7 @@
           },
           "price": 2250000,
           "originalPrice": 2250000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -563,7 +563,7 @@
           },
           "price": 2280000,
           "originalPrice": 2280000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -576,7 +576,7 @@
       "category": "Phones",
       "price": 1200000,
       "originalPrice": 1200000,
-      "image": "/phone-images/pexels/iphone-16.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -597,7 +597,7 @@
           },
           "price": 1200000,
           "originalPrice": 1200000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -609,7 +609,7 @@
           },
           "price": 1230000,
           "originalPrice": 1230000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -621,7 +621,7 @@
           },
           "price": 1300000,
           "originalPrice": 1300000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -668,7 +668,7 @@
       "category": "Phones",
       "price": 1320000,
       "originalPrice": 1320000,
-      "image": "/phone-images/pexels/iphone-17-pro.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -688,7 +688,7 @@
           },
           "price": 1320000,
           "originalPrice": 1320000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -757,7 +757,7 @@
       "category": "Phones",
       "price": 250000,
       "originalPrice": 250000,
-      "image": "/phone-images/pexels/samsung-galaxy-s10.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -774,7 +774,7 @@
           },
           "price": 250000,
           "originalPrice": 250000,
-          "image": "/phone-images/pexels/samsung-galaxy-s10.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -787,7 +787,7 @@
       "category": "Phones",
       "price": 280000,
       "originalPrice": 280000,
-      "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -804,7 +804,7 @@
           },
           "price": 280000,
           "originalPrice": 280000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -815,7 +815,7 @@
           },
           "price": 300000,
           "originalPrice": 300000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -828,7 +828,7 @@
       "category": "Phones",
       "price": 320000,
       "originalPrice": 320000,
-      "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -845,7 +845,7 @@
           },
           "price": 320000,
           "originalPrice": 320000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -858,7 +858,7 @@
       "category": "Phones",
       "price": 400000,
       "originalPrice": 400000,
-      "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -875,7 +875,7 @@
           },
           "price": 400000,
           "originalPrice": 400000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -929,7 +929,7 @@
       "category": "Phones",
       "price": 500000,
       "originalPrice": 500000,
-      "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -946,7 +946,7 @@
           },
           "price": 500000,
           "originalPrice": 500000,
-          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -957,7 +957,7 @@
           },
           "price": 550000,
           "originalPrice": 550000,
-          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1011,7 +1011,7 @@
       "category": "Phones",
       "price": 570000,
       "originalPrice": 570000,
-      "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1028,7 +1028,7 @@
           },
           "price": 570000,
           "originalPrice": 570000,
-          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1041,7 +1041,7 @@
       "category": "Phones",
       "price": 550000,
       "originalPrice": 550000,
-      "image": "/phone-images/pexels/samsung-z-fold.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1058,7 +1058,7 @@
           },
           "price": 550000,
           "originalPrice": 550000,
-          "image": "/phone-images/pexels/samsung-z-fold.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1071,7 +1071,7 @@
       "category": "Phones",
       "price": 650000,
       "originalPrice": 650000,
-      "image": "/phone-images/pexels/samsung-z-fold.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1088,7 +1088,7 @@
           },
           "price": 650000,
           "originalPrice": 650000,
-          "image": "/phone-images/pexels/samsung-z-fold.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -1099,7 +1099,7 @@
           },
           "price": 680000,
           "originalPrice": 680000,
-          "image": "/phone-images/pexels/samsung-z-fold.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1112,7 +1112,7 @@
       "category": "Phones",
       "price": 1020000,
       "originalPrice": 1020000,
-      "image": "/phone-images/pexels/samsung-z-fold.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1129,7 +1129,7 @@
           },
           "price": 1020000,
           "originalPrice": 1020000,
-          "image": "/phone-images/pexels/samsung-z-fold.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1142,7 +1142,7 @@
       "category": "Phones",
       "price": 250000,
       "originalPrice": 250000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1159,7 +1159,7 @@
           },
           "price": 250000,
           "originalPrice": 250000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1172,7 +1172,7 @@
       "category": "Phones",
       "price": 300000,
       "originalPrice": 300000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1189,7 +1189,7 @@
           },
           "price": 300000,
           "originalPrice": 300000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1202,7 +1202,7 @@
       "category": "Phones",
       "price": 420000,
       "originalPrice": 420000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1219,7 +1219,7 @@
           },
           "price": 420000,
           "originalPrice": 420000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -1230,7 +1230,7 @@
           },
           "price": 450000,
           "originalPrice": 450000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1243,7 +1243,7 @@
       "category": "Phones",
       "price": 450000,
       "originalPrice": 450000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1260,7 +1260,7 @@
           },
           "price": 450000,
           "originalPrice": 450000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1273,7 +1273,7 @@
       "category": "Phones",
       "price": 550000,
       "originalPrice": 550000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1290,7 +1290,7 @@
           },
           "price": 550000,
           "originalPrice": 550000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1333,7 +1333,7 @@
       "category": "Phones",
       "price": 780000,
       "originalPrice": 780000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1350,7 +1350,7 @@
           },
           "price": 780000,
           "originalPrice": 780000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
