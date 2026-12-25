@@ -1,0 +1,18 @@
+{
+  "source": "Pexels",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "note": "Review individual Pexels photographs and attribution/license requirements before commercial redistribution. Attribution is appreciated but is not required by Pexels' standard license.",
+  "images": {
+    "iphone-7.jpg": "https://www.pexels.com/photo/sleek-iphone-7-on-dark-background-37467615/",
+    "iphone-14-pro-max.jpg": "https://www.pexels.com/photo/apple-iphone-14-pro-max-mobile-phone-16004744/",
+    "iphone-15-pro-max.jpg": "https://www.pexels.com/photo/unboxing-iphone-15-pro-max-box-in-natural-titanium-color-18525574/",
+    "iphone-16.jpg": "https://www.pexels.com/photo/close-up-of-modern-smartphone-and-laptop-31059294/",
+    "iphone-17-pro.jpg": "https://www.pexels.com/photo/orange-smartphone-with-dual-cameras-on-gray-surface-34624326/",
+    "google-pixel-9.jpg": "https://www.pexels.com/photo/google-pixel-9-smartphone-and-box-on-display-32218867/",
+    "samsung-galaxy-s10.jpg": "https://www.pexels.com/photo/samsung-smartphone-47261/",
+    "samsung-galaxy-s22.jpg": "https://www.pexels.com/photo/close-up-image-of-samsung-galaxy-s22-with-its-box-13780425/",
+    "samsung-galaxy-s23.jpg": "https://www.pexels.com/photo/get-ready-for-the-future-with-samsung-galaxy-s23-16149966/",
+    "samsung-z-fold.jpg": "https://www.pexels.com/photo/close-up-of-a-modern-flip-smartphone-4716356/"
+  }
+}

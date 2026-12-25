@@ -63,7 +63,7 @@
       "category": "Phones",
       "price": 85000,
       "originalPrice": 85000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/iphone-7.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -72,6 +72,7 @@
       "description": "UK-used iPhone 7 with 32GB storage.",
       "inStock": true,
       "isDraft": false,
+      "modelKey": "iphone-7",
       "variants": [
         {
           "id": "iphone-7-32gb",
@@ -80,7 +81,7 @@
           },
           "price": 85000,
           "originalPrice": 85000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-7.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -188,7 +189,7 @@
       "category": "Phones",
       "price": 780000,
       "originalPrice": 780000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -198,6 +199,7 @@
       "description": "UK-used iPhone 14 Pro Max with 128GB storage and physical SIM plus eSIM support.",
       "inStock": true,
       "isDraft": false,
+      "modelKey": "iphone-14-pro-max",
       "variants": [
         {
           "id": "iphone-14-pro-max-128gb-physical-esim",
@@ -206,7 +208,7 @@
           },
           "price": 780000,
           "originalPrice": 780000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -217,7 +219,7 @@
           },
           "price": 850000,
           "originalPrice": 850000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -345,7 +347,7 @@
       "category": "Phones",
       "price": 1000000,
       "originalPrice": 1000000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -355,6 +357,7 @@
       "description": "UK-used iPhone 15 Pro Max with 256GB storage and physical SIM plus eSIM support.",
       "inStock": true,
       "isDraft": false,
+      "modelKey": "iphone-15-pro-max",
       "variants": [
         {
           "id": "iphone-15-pro-max-256gb-physical-esim",
@@ -363,7 +366,7 @@
           },
           "price": 1000000,
           "originalPrice": 1000000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -374,7 +377,7 @@
           },
           "price": 1150000,
           "originalPrice": 1150000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -387,7 +390,7 @@
       "category": "Phones",
       "price": 950000,
       "originalPrice": 950000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/iphone-16.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -397,6 +400,7 @@
       "description": "UK-used iPhone 16 with 128GB storage and physical SIM plus eSIM support.",
       "inStock": true,
       "isDraft": false,
+      "modelKey": "iphone-16",
       "variants": [
         {
           "id": "iphone-16-128gb-physical-esim",
@@ -405,7 +409,7 @@
           },
           "price": 950000,
           "originalPrice": 950000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-16.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -417,7 +421,7 @@
           },
           "price": 980000,
           "originalPrice": 980000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-16.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -429,7 +433,7 @@
           },
           "price": 1100000,
           "originalPrice": 1100000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-16.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -441,7 +445,7 @@
           },
           "price": 1200000,
           "originalPrice": 1200000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-16.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -622,7 +626,7 @@
       "category": "Phones",
       "price": 1880000,
       "originalPrice": 1880000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/iphone-17-pro.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -633,6 +637,7 @@
       "description": "Brand-new non-active iPhone 17 Pro with 256GB storage. Color: Orange/Silver.",
       "inStock": true,
       "isDraft": false,
+      "modelKey": "iphone-17-pro",
       "variants": [
         {
           "id": "iphone-17-pro-256gb-orange-silver",
@@ -642,7 +647,7 @@
           },
           "price": 1880000,
           "originalPrice": 1880000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/iphone-17-pro.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -743,7 +748,7 @@
       "category": "Phones",
       "price": 250000,
       "originalPrice": 250000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-galaxy-s10.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -760,7 +765,7 @@
           },
           "price": 250000,
           "originalPrice": 250000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-galaxy-s10.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -874,7 +879,7 @@
       "category": "Phones",
       "price": 330000,
       "originalPrice": 330000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -891,7 +896,7 @@
           },
           "price": 330000,
           "originalPrice": 330000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -902,7 +907,7 @@
           },
           "price": 370000,
           "originalPrice": 370000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -956,7 +961,7 @@
       "category": "Phones",
       "price": 450000,
       "originalPrice": 450000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -973,7 +978,7 @@
           },
           "price": 450000,
           "originalPrice": 450000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -984,7 +989,7 @@
           },
           "price": 480000,
           "originalPrice": 480000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1027,7 +1032,7 @@
       "category": "Phones",
       "price": 550000,
       "originalPrice": 550000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-z-fold.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1044,7 +1049,7 @@
           },
           "price": 550000,
           "originalPrice": 550000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-z-fold.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1057,7 +1062,7 @@
       "category": "Phones",
       "price": 650000,
       "originalPrice": 650000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-z-fold.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1074,7 +1079,7 @@
           },
           "price": 650000,
           "originalPrice": 650000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-z-fold.jpg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -1085,7 +1090,7 @@
           },
           "price": 680000,
           "originalPrice": 680000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-z-fold.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1098,7 +1103,7 @@
       "category": "Phones",
       "price": 1020000,
       "originalPrice": 1020000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/samsung-z-fold.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1115,7 +1120,7 @@
           },
           "price": 1020000,
           "originalPrice": 1020000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/samsung-z-fold.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1289,7 +1294,7 @@
       "category": "Phones",
       "price": 650000,
       "originalPrice": 650000,
-      "image": "/placeholder.svg",
+      "image": "/phone-images/pexels/google-pixel-9.jpg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1306,7 +1311,7 @@
           },
           "price": 650000,
           "originalPrice": 650000,
-          "image": "/placeholder.svg",
+          "image": "/phone-images/pexels/google-pixel-9.jpg",
           "unitPhotoPath": null,
           "inStock": true
         }
