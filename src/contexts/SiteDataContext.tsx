@@ -12,19 +12,25 @@ interface SiteDataContextValue {
 
 const SiteDataContext = createContext<SiteDataContextValue | null>(null);
 
-async function loadSiteData() {
+async function loadJson(path: string) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Request failed: ${path}`);
+  return response.json();
+}
+
+export async function loadSiteData() {
   const [productsResponse, contentResponse] = await Promise.all([
-    fetch("/api/products").then((response) => response.json()),
-    fetch("/api/site-content").then((response) => response.json()),
+    loadJson("/api/products").catch(() => loadJson("/products.json")).catch(() => null),
+    loadJson("/api/site-content").catch(() => null),
   ]);
   return {
-    products: Array.isArray(productsResponse.products)
+    products: Array.isArray(productsResponse?.products)
       ? productsResponse.products as Product[]
       : defaultProducts,
     siteContent: {
       ...defaultSiteContent,
-      ...(contentResponse.content || {}),
-      blogPosts: Array.isArray(contentResponse.content?.blogPosts) ? contentResponse.content.blogPosts : [],
+      ...(contentResponse?.content || {}),
+      blogPosts: Array.isArray(contentResponse?.content?.blogPosts) ? contentResponse.content.blogPosts : [],
     } as SiteContent,
   };
 }
