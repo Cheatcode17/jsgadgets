@@ -52,9 +52,13 @@ async function loadEnvFile() {
 async function readJsonBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString("utf8");
+  const raw = Buffer.concat(chunks).toString("utf8").replace(/^\uFEFF/, "").trim();
   if (!raw) return {};
-  return JSON.parse(raw);
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error("Invalid JSON request body");
+  }
 }
 
 async function readRawBody(req, maxBytes = 1024 * 1024) {
@@ -451,9 +455,9 @@ async function prepareOrder(body) {
 
   return {
     customer: {
-      name: String(inputCustomer.name).slice(0, 120),
-      email: String(inputCustomer.email).slice(0, 254),
-      phone: String(inputCustomer.phone).slice(0, 40),
+      name: String(inputCustomer.name).trim().slice(0, 120),
+      email: String(inputCustomer.email).trim().toLowerCase().slice(0, 254),
+      phone: String(inputCustomer.phone).trim().slice(0, 40),
     },
     shippingAddress: String(body.shippingAddress || "").slice(0, 500),
     normalizedItems,
@@ -464,30 +468,30 @@ async function prepareOrder(body) {
 function paystackCallbackUrl(req) {
   const configuredUrl = String(process.env.PAYSTACK_CALLBACK_URL || "").trim();
   if (configuredUrl) {
-    const callback = new URL(configuredUrl);
-    if (!["http:", "https:"].includes(callback.protocol)) {
-      throw new Error("PAYSTACK_CALLBACK_URL must use HTTP or HTTPS");
+    try {
+      const callback = new URL(configuredUrl);
+      if (!["http:", "https:"].includes(callback.protocol)) {
+        throw new Error("PAYSTACK_CALLBACK_URL must use HTTP or HTTPS");
+      }
+      callback.pathname = "/checkout";
+      callback.search = "";
+      callback.hash = "";
+      return callback.toString();
+    } catch {
+      throw new Error("PAYSTACK_CALLBACK_URL must be a valid HTTP or HTTPS URL");
     }
-    return callback.toString();
   }
 
-  const origin = String(req.headers.origin || "");
-  const callback = new URL(origin);
-  const forwardedHost = String(req.headers["x-forwarded-host"] || "").trim();
-  const forwardedProto = String(req.headers["x-forwarded-proto"] || "").trim();
-  const requestHost = forwardedHost || req.headers.host;
-  const requestProto = forwardedProto || callback.protocol.replace(/:$/, "");
-  if (
-    !["http:", "https:"].includes(callback.protocol) ||
-    callback.host !== requestHost ||
-    callback.protocol !== `${requestProto}:`
-  ) {
-    throw new Error("A same-origin checkout URL is required to initialize Paystack");
+  const forwardedHost = String(req.headers["x-forwarded-host"] || "").trim().split(",")[0].trim();
+  const forwardedProto = String(req.headers["x-forwarded-proto"] || "").trim().split(",")[0].trim();
+  const requestHost = forwardedHost || String(req.headers.host || "").trim();
+  const requestProto = forwardedProto || "http";
+
+  if (!requestHost || !["http", "https"].includes(requestProto)) {
+    throw new Error("A valid public checkout URL is required to initialize Paystack");
   }
-  callback.pathname = "/checkout";
-  callback.search = "";
-  callback.hash = "";
-  return callback.toString();
+
+  return `${requestProto}://${requestHost}/checkout`;
 }
 
 async function createPaystackPayment(req, res) {

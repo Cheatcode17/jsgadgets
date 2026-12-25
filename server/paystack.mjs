@@ -42,6 +42,17 @@ export async function initializePaystackTransaction({
   callbackUrl,
   fetchImpl = fetch,
 }) {
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new Error("A valid customer email address is required");
+  }
+  if (!Number.isInteger(amount) || amount <= 0) {
+    throw new Error("A valid payment amount is required");
+  }
+  if (!String(reference || "").trim()) {
+    throw new Error("A transaction reference is required");
+  }
+
   const response = await fetchImpl(`${paystackApiUrl}/transaction/initialize`, {
     method: "POST",
     headers: {
@@ -49,7 +60,7 @@ export async function initializePaystackTransaction({
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      email,
+      email: normalizedEmail,
       amount: amount * 100,
       currency: "NGN",
       reference,

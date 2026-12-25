@@ -94,4 +94,18 @@ describe("Paystack transactions", () => {
     assert.equal(isPaystackTransactionVerified({ ...transaction, reference: "other" }, reference, order), false);
     assert.equal(isPaystackTransactionVerified({ ...transaction, status: "failed" }, reference, order), false);
   });
+
+  it("rejects invalid customer email addresses before calling Paystack", async () => {
+    await assert.rejects(
+      initializePaystackTransaction({
+        secretKey: "sk_test_example",
+        email: "customer at example",
+        amount: 2500,
+        reference: "JG-PS-order-reference",
+        callbackUrl: "http://localhost:81/checkout",
+        fetchImpl: async () => Response.json({ status: true }),
+      }),
+      /valid customer email/i,
+    );
+  });
 });

@@ -163,6 +163,21 @@ const Checkout = () => {
       toast.error("Please complete your shipping information");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shipping.email.trim())) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+    setShipping((current) => ({
+      ...current,
+      firstName: current.firstName.trim(),
+      lastName: current.lastName.trim(),
+      email: current.email.trim(),
+      phone: current.phone.trim(),
+      address: current.address.trim(),
+      city: current.city.trim(),
+      state: current.state.trim(),
+      zip: current.zip.trim(),
+    }));
     setStep(2);
   };
 
