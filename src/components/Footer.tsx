@@ -17,7 +17,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div className="space-y-4">
             <Link to="/" aria-label={`${siteContent.businessName} home`} className="inline-flex rounded-md bg-brand-white p-2 focus-visible:outline-brand-blue">
-              <img src="/logo.png" alt="Johnson Gadgets and Accessories" className="h-16 w-16 shrink-0 object-contain" />
+              <img src="/logo-square.png" alt="Johnson Gadgets and Accessories" className="h-16 w-16 shrink-0 object-contain" />
               <span className="flex min-w-0 flex-col justify-center pr-2 leading-none">
                 <span className="font-display text-sm font-bold uppercase text-brand-red sm:text-base">{siteContent.businessName.split(" ").slice(0, 2).join(" ").toUpperCase()}</span>
                 <span className="mt-1 font-accent text-[9px] font-semibold uppercase text-brand-red">{siteContent.businessName.split(" ").slice(2).join(" ").toUpperCase()}</span>

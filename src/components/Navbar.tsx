@@ -33,7 +33,7 @@ const Navbar = () => {
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-card/95 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
       <div className="container mx-auto flex h-[72px] items-center justify-between gap-1 px-2 sm:gap-4 sm:px-4">
         <Link to="/" aria-label="Home" className="group flex shrink-0 items-center">
-          <img src="/logo.png" alt="Johnson Gadgets and Accessories" className="h-10 w-10 shrink-0 object-contain sm:h-14 sm:w-14" />
+          <img src="/logo-square.png" alt="Johnson Gadgets and Accessories" className="h-10 w-10 shrink-0 object-contain sm:h-14 sm:w-14" />
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
