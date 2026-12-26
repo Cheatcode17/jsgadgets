@@ -1,3 +1,9 @@
+function uniqueImagePaths(...paths) {
+  return [...new Set(paths.flatMap((value) => Array.isArray(value) ? value : [value]).filter((value) =>
+    typeof value === "string" && value.trim() !== "" && value !== "/placeholder.svg"
+  ))];
+}
+
 export function getPublicProducts(products) {
   if (!Array.isArray(products)) return [];
 
@@ -33,6 +39,7 @@ export function getPublicProducts(products) {
       price: Number(product.price),
       ...(Number(product.originalPrice) > 0 ? { originalPrice: Number(product.originalPrice) } : {}),
       image: product.image,
+      images: uniqueImagePaths(product.images, product.unitPhotoPath, product.image),
       unitPhotoPath: product.unitPhotoPath || null,
       inStock: product.inStock === true,
     });
@@ -42,7 +49,15 @@ export function getPublicProducts(products) {
   const addedGroups = new Set();
   for (const product of products) {
     if (!product?.variantGroupId) {
-      if (product?.isDraft !== true) publicProducts.push(product);
+      if (product?.isDraft !== true) {
+        const listingImages = uniqueImagePaths(product.images, product.unitPhotoPath, product.image);
+        const normalizedProduct = { ...product };
+        if (listingImages.length > 0) {
+          normalizedProduct.image = listingImages[0];
+          normalizedProduct.images = listingImages;
+        }
+        publicProducts.push(normalizedProduct);
+      }
       continue;
     }
 
@@ -59,9 +74,18 @@ export function getPublicProducts(products) {
       group.variants.find((variant) => variant.inStock && variant.unitPhotoPath) ||
       group.variants.find((variant) => variant.unitPhotoPath) ||
       group.variants[0];
+    const listingImages = uniqueImagePaths(
+      group.variants.flatMap((variant) => variant.images),
+      imageVariant.unitPhotoPath,
+      imageVariant.image,
+      group.product.unitPhotoPath,
+      group.product.image,
+    );
     publicProducts.push({
       ...group.product,
       price: lowestPrice,
+      image: listingImages[0] || group.product.image,
+      images: listingImages,
       unitPhotoPath: imageVariant.unitPhotoPath || group.product.unitPhotoPath,
       inStock: group.variants.some((variant) => variant.inStock),
       isDraft: false,

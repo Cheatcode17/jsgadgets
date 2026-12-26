@@ -41,7 +41,8 @@
           "originalPrice": 205000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-xr-128gb",
@@ -52,9 +53,11 @@
           "originalPrice": 250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-11",
@@ -84,7 +87,8 @@
           "originalPrice": 250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-11-128gb",
@@ -95,9 +99,11 @@
           "originalPrice": 290000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-11-pro",
@@ -127,7 +133,8 @@
           "originalPrice": 320000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-11-pro-256gb",
@@ -138,9 +145,11 @@
           "originalPrice": 350000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-11-pro-max",
@@ -170,7 +179,8 @@
           "originalPrice": 350000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-11-pro-max-256gb",
@@ -181,9 +191,11 @@
           "originalPrice": 400000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-12",
@@ -213,7 +225,8 @@
           "originalPrice": 290000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-12-128gb",
@@ -224,9 +237,11 @@
           "originalPrice": 350000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-12-pro",
@@ -256,7 +271,8 @@
           "originalPrice": 400000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-12-pro-256gb",
@@ -267,9 +283,11 @@
           "originalPrice": 450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-12-pro-max",
@@ -299,7 +317,8 @@
           "originalPrice": 470000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-12-pro-max-256gb",
@@ -310,9 +329,11 @@
           "originalPrice": 530000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-13",
@@ -342,7 +363,8 @@
           "originalPrice": 420000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-13-256gb",
@@ -353,9 +375,11 @@
           "originalPrice": 470000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-iphone-13-pro",
@@ -385,7 +409,8 @@
           "originalPrice": 520000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "apple-iphone-13-pro-256gb",
@@ -396,9 +421,11 @@
           "originalPrice": 570000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-7",
@@ -427,9 +454,11 @@
           "originalPrice": 85000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-14",
@@ -459,7 +488,8 @@
           "originalPrice": 500000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-14-256gb-physical-esim",
@@ -470,7 +500,8 @@
           "originalPrice": 550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-14-512gb-physical-esim",
@@ -481,9 +512,11 @@
           "originalPrice": 580000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-14-pro",
@@ -513,7 +546,8 @@
           "originalPrice": 700000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-14-pro-256gb-physical-esim",
@@ -524,9 +558,11 @@
           "originalPrice": 750000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-14-pro-max",
@@ -556,7 +592,8 @@
           "originalPrice": 780000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-14-pro-max-256gb-physical-esim",
@@ -567,9 +604,11 @@
           "originalPrice": 850000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-15",
@@ -599,7 +638,8 @@
           "originalPrice": 700000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-15-256gb-physical-esim",
@@ -610,9 +650,11 @@
           "originalPrice": 750000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-15-plus",
@@ -642,9 +684,11 @@
           "originalPrice": 780000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-15-pro",
@@ -674,7 +718,8 @@
           "originalPrice": 850000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-15-pro-512gb-physical-esim",
@@ -685,9 +730,11 @@
           "originalPrice": 950000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-15-pro-max",
@@ -717,7 +764,8 @@
           "originalPrice": 1000000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-15-pro-max-512gb-physical-esim",
@@ -728,9 +776,11 @@
           "originalPrice": 1150000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-16",
@@ -760,7 +810,8 @@
           "originalPrice": 950000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-16-128gb-teal-blue-active",
@@ -772,7 +823,8 @@
           "originalPrice": 980000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-16-128gb-blue-teal-non-active",
@@ -784,7 +836,8 @@
           "originalPrice": 1100000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-16-256gb-pink-non-active",
@@ -796,9 +849,11 @@
           "originalPrice": 1200000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-16-pro-max",
@@ -828,9 +883,11 @@
           "originalPrice": 1250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-17-pro-max",
@@ -861,7 +918,8 @@
           "originalPrice": 1850000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-17-pro-max-256gb-locked-orange",
@@ -873,7 +931,8 @@
           "originalPrice": 1200000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-17-pro-max-256gb-locked-silver",
@@ -885,7 +944,8 @@
           "originalPrice": 1250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-17-pro-max-512gb-orange-blue",
@@ -897,7 +957,8 @@
           "originalPrice": 2250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-17-pro-max-512gb-silver",
@@ -909,9 +970,11 @@
           "originalPrice": 2280000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-16-plus",
@@ -943,7 +1006,8 @@
           "originalPrice": 1200000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-16-plus-128gb-blue",
@@ -955,7 +1019,8 @@
           "originalPrice": 1230000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "iphone-16-plus-256gb-blue-pink",
@@ -967,9 +1032,11 @@
           "originalPrice": 1300000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-17-pro",
@@ -1001,9 +1068,11 @@
           "originalPrice": 1880000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "iphone-air",
@@ -1034,9 +1103,11 @@
           "originalPrice": 1320000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "ipad-11th-gen",
@@ -1067,7 +1138,8 @@
           "originalPrice": 570000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "ipad-11th-gen-128gb-wifi-pink",
@@ -1079,7 +1151,8 @@
           "originalPrice": 580000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "ipad-11th-gen-256gb-wifi",
@@ -1090,9 +1163,11 @@
           "originalPrice": 750000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s10",
@@ -1120,9 +1195,11 @@
           "originalPrice": 250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s21",
@@ -1150,7 +1227,8 @@
           "originalPrice": 280000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "samsung-s21-256gb",
@@ -1161,9 +1239,11 @@
           "originalPrice": 300000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s21-plus",
@@ -1191,9 +1271,11 @@
           "originalPrice": 320000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s21-ultra",
@@ -1221,9 +1303,11 @@
           "originalPrice": 400000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s22",
@@ -1251,7 +1335,8 @@
           "originalPrice": 330000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "samsung-s22-256gb",
@@ -1262,9 +1347,11 @@
           "originalPrice": 370000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s22-ultra",
@@ -1292,7 +1379,8 @@
           "originalPrice": 500000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "samsung-s22-ultra-256gb",
@@ -1303,9 +1391,11 @@
           "originalPrice": 550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s23",
@@ -1333,7 +1423,8 @@
           "originalPrice": 450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "samsung-s23-256gb",
@@ -1344,9 +1435,11 @@
           "originalPrice": 480000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-s24",
@@ -1374,9 +1467,11 @@
           "originalPrice": 570000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-fold-3",
@@ -1404,9 +1499,11 @@
           "originalPrice": 550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-fold-4",
@@ -1434,7 +1531,8 @@
           "originalPrice": 650000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "samsung-fold-4-512gb",
@@ -1445,9 +1543,11 @@
           "originalPrice": 680000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "samsung-fold-6",
@@ -1475,9 +1575,11 @@
           "originalPrice": 1020000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-5a",
@@ -1505,9 +1607,11 @@
           "originalPrice": 250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-7a",
@@ -1535,9 +1639,11 @@
           "originalPrice": 300000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-7-pro",
@@ -1565,7 +1671,8 @@
           "originalPrice": 420000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "google-pixel-7-pro-256gb",
@@ -1576,9 +1683,11 @@
           "originalPrice": 450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-8",
@@ -1606,9 +1715,11 @@
           "originalPrice": 450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-8-pro",
@@ -1636,9 +1747,11 @@
           "originalPrice": 550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-9",
@@ -1666,9 +1779,11 @@
           "originalPrice": 650000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "google-pixel-9-pro-xl",
@@ -1696,9 +1811,11 @@
           "originalPrice": 780000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "dell-3180-3190-pentium-4gb",
@@ -1729,9 +1846,11 @@
           "originalPrice": 150000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-folio-9480m-8gb",
@@ -1761,9 +1880,11 @@
           "originalPrice": 230000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g1-g2-i5-8gb",
@@ -1795,9 +1916,11 @@
           "originalPrice": 230000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g1-g2-i7-8gb",
@@ -1829,9 +1952,11 @@
           "originalPrice": 240000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g3-i5-8gb",
@@ -1863,9 +1988,11 @@
           "originalPrice": 280000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g3-i5-touch-8gb",
@@ -1897,9 +2024,11 @@
           "originalPrice": 310000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g5-g6-i5-8gb",
@@ -1931,9 +2060,11 @@
           "originalPrice": 330000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-830-g6-i5-8gb-256gb",
@@ -1965,9 +2096,11 @@
           "originalPrice": 350000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-840-g5-g6-i5-touch-8gb",
@@ -1999,9 +2132,11 @@
           "originalPrice": 380000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-1030-g2-i5-8gb",
@@ -2033,9 +2168,11 @@
           "originalPrice": 330000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-1030-g3-i7-16gb",
@@ -2067,9 +2204,11 @@
           "originalPrice": 580000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "hp-elitebook-1030-g4-i5-16gb",
@@ -2101,9 +2240,11 @@
           "originalPrice": 520000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2016-i5-13-16gb",
@@ -2135,9 +2276,11 @@
           "originalPrice": 630000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2019-i5-13-8gb",
@@ -2169,9 +2312,11 @@
           "originalPrice": 650000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-m1-16gb-256gb",
@@ -2202,9 +2347,11 @@
           "originalPrice": 750000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-air-m1-8gb",
@@ -2234,9 +2381,11 @@
           "originalPrice": 680000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2016-i7-16gb",
@@ -2267,7 +2416,8 @@
           "originalPrice": 630000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "macbook-pro-2016-i7-16gb-1tb",
@@ -2278,9 +2428,11 @@
           "originalPrice": 650000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2017-i7-16gb",
@@ -2311,9 +2463,11 @@
           "originalPrice": 670000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2021-14-m1-pro-16gb",
@@ -2344,9 +2498,11 @@
           "originalPrice": 1350000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2021-14-m1-pro-32gb",
@@ -2377,9 +2533,11 @@
           "originalPrice": 1550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2021-16-m1-pro-16gb",
@@ -2410,7 +2568,8 @@
           "originalPrice": 1370000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "macbook-pro-2021-16-m1-pro-16gb-1tb",
@@ -2421,9 +2580,11 @@
           "originalPrice": 1450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "macbook-pro-2021-16-m1-pro-32gb",
@@ -2454,7 +2615,8 @@
           "originalPrice": 1450000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         },
         {
           "id": "macbook-pro-2021-16-m1-pro-32gb-1tb",
@@ -2465,9 +2627,11 @@
           "originalPrice": 1550000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-se-2",
@@ -2495,9 +2659,11 @@
           "originalPrice": 240000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-se-1",
@@ -2525,9 +2691,11 @@
           "originalPrice": 200000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-series-5",
@@ -2555,9 +2723,11 @@
           "originalPrice": 180000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-series-6",
@@ -2585,9 +2755,11 @@
           "originalPrice": 250000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-series-8",
@@ -2615,9 +2787,11 @@
           "originalPrice": 330000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-series-9",
@@ -2645,9 +2819,11 @@
           "originalPrice": 420000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     },
     {
       "id": "apple-watch-ultra-1",
@@ -2675,9 +2851,11 @@
           "originalPrice": 480000,
           "image": "/placeholder.svg",
           "unitPhotoPath": null,
-          "inStock": true
+          "inStock": true,
+          "images": []
         }
-      ]
+      ],
+      "images": []
     }
   ]
 }

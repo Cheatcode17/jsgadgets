@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, unlink } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -145,6 +145,28 @@ async function uploadImage(req, res, { directory, urlPrefix, responseKey, label 
   await writeFile(join(directory, fileName), image, { flag: "wx", mode: 0o644 });
 
   return json(res, 201, { [responseKey]: `${urlPrefix}/${fileName}` });
+}
+
+async function deleteProductImage(req, res) {
+  const session = await requireAdmin(req, res);
+  if (!session) return;
+
+  const fileMatch = String(req.url || "").match(/^\/api\/admin\/product-images\/([a-f0-9-]{36}\.(?:webp|jpg|png))$/);
+  if (!fileMatch) return json(res, 400, { error: "Invalid product image filename" });
+
+  const targetPath = resolve(productImagesPath, fileMatch[1]);
+  if (!targetPath.startsWith(`${resolve(productImagesPath)}${sep}`)) {
+    return json(res, 404, { error: "Image was not found" });
+  }
+
+  try {
+    await unlink(targetPath);
+  } catch (error) {
+    if (error.code === "ENOENT") return json(res, 404, { error: "Image was not found" });
+    throw error;
+  }
+
+  return json(res, 200, { ok: true });
 }
 
 async function uploadPhoneUnitImage(req, res) {
@@ -324,6 +346,9 @@ async function handleAdminApi(req, res) {
   if (req.method === "POST" && req.url === "/api/admin/product-images") {
     return uploadProductImage(req, res);
   }
+  if (req.method === "DELETE" && req.url?.startsWith("/api/admin/product-images/")) {
+    return deleteProductImage(req, res);
+  }
   if (req.method === "GET" && req.url === "/api/admin/session") {
     const session = getAdminSession(req);
     if (session) {
@@ -346,7 +371,10 @@ async function handleAdminApi(req, res) {
     const session = await requireAdmin(req, res);
     if (!session) return;
     if (req.method === "GET") {
-      const products = await readOptionalJson(productsPath);
+      const runtimeProducts = await readOptionalJson(productsPath);
+      const products = Array.isArray(runtimeProducts)
+        ? runtimeProducts
+        : await readOptionalJson(join(rootDir, "public", "products.json")).then((snapshot) => snapshot?.products);
       return json(res, 200, { products: Array.isArray(products) ? products : [] });
     }
     const body = await readJsonBody(req);
@@ -913,8 +941,14 @@ const server = createServer(async (req, res) => {
     }
     if (req.url?.startsWith("/api/admin/")) return await handleAdminApi(req, res);
     if (req.method === "GET" && req.url === "/api/products") {
-      const products = await readOptionalJson(productsPath);
-      return json(res, 200, { products: getPublicProducts(products) });
+      const runtimeProducts = await readOptionalJson(productsPath);
+      const snapshot = await readOptionalJson(join(rootDir, "public", "products.json"));
+      const catalog = Array.isArray(runtimeProducts)
+        ? runtimeProducts
+        : Array.isArray(snapshot?.products)
+          ? snapshot.products
+          : [];
+      return json(res, 200, { products: getPublicProducts(catalog) });
     }
     if (req.method === "GET" && req.url === "/api/site-content") {
       return json(res, 200, { content: await readOptionalJson(siteContentPath) });

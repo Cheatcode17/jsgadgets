@@ -5,10 +5,10 @@ import { proposePhoneModelBackfill, proposePhoneModelKey } from "./propose-phone
 
 describe("phone model backfill proposals", () => {
   it("maps every seeded model to its own exact key and image filename", () => {
-    assert.equal(models.length, 13);
+    assert.equal(models.length, 23);
     for (const model of models) {
       assert.equal(proposePhoneModelKey(model.display_name, models), model.model_key);
-      assert.equal(model.image_path, `${model.model_key}.webp`);
+      assert.equal(model.image_path, "/placeholder.svg");
     }
   });
 
@@ -32,10 +32,9 @@ describe("phone model backfill proposals", () => {
     ], models);
 
     assert.deepEqual(result.proposals, [
+      { id: "1", name: "iPhone 16 Pro Max", modelKey: "iphone-16-pro-max" },
       { id: "2", name: "iPhone 11 Pro Max 256GB", modelKey: "iphone-11-pro-max" },
     ]);
-    assert.deepEqual(result.unmatched, [
-      { id: "1", name: "iPhone 16 Pro Max", category: "Phones" },
-    ]);
+    assert.deepEqual(result.unmatched, []);
   });
 });

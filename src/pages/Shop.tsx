@@ -65,22 +65,22 @@ const Shop = () => {
   return (
     <main className="page-shell">
       <div className="container mx-auto px-4 py-8">
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <div>
-            <h1 className="font-display text-3xl font-bold text-brand-navy">
+        <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="break-words font-display text-2xl font-bold text-brand-navy sm:text-3xl">
               {dealsOnly ? "Deals" : selectedCategory || selectedBrand || "All Products"}
             </h1>
-            <p className="text-muted-foreground text-sm mt-1">{filtered.length} products found</p>
+            <p className="mt-1 text-sm text-muted-foreground">{filtered.length} products found</p>
           </div>
-          <Button type="button" aria-expanded={showFilters} variant="outline" className="min-h-11 border-brand-blue text-brand-blue md:hidden" onClick={() => setShowFilters(!showFilters)}>
-            <SlidersHorizontal className="h-4 w-4 mr-2" /> Filters
+          <Button type="button" aria-expanded={showFilters} variant="outline" className="min-h-11 w-full border-brand-blue text-brand-blue sm:w-auto md:hidden" onClick={() => setShowFilters(!showFilters)}>
+            <SlidersHorizontal className="mr-2 h-4 w-4" /> Filters
           </Button>
         </div>
 
         <div className="flex flex-col gap-8 md:flex-row">
           {/* Filters Sidebar */}
-          {showFilters && <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="fixed inset-0 z-40 bg-brand-navy/35 backdrop-blur-sm md:hidden" />}
-          <aside className={`${showFilters ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-50 w-[min(88vw,320px)] overflow-y-auto bg-brand-white p-4 shadow-2xl transition-transform duration-200 md:static md:z-auto md:block md:w-64 md:translate-x-0 md:overflow-visible md:bg-transparent md:p-0 md:shadow-none md:transition-none`} aria-label="Product filters">
+          {showFilters && <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="fixed inset-x-0 bottom-0 top-[72px] z-40 bg-brand-navy/50 backdrop-blur-sm md:hidden" />}
+          <aside className={`${showFilters ? "translate-x-0" : "-translate-x-full"} fixed bottom-0 left-0 top-[72px] z-[45] w-[min(88vw,320px)] overflow-y-auto overscroll-contain bg-card p-4 pb-[env(safe-area-inset-bottom)] shadow-2xl transition-transform duration-200 md:static md:z-auto md:block md:w-64 md:translate-x-0 md:overflow-visible md:bg-transparent md:p-0 md:shadow-none md:transition-none`} aria-label="Product filters">
             <div className="mb-3 flex items-center justify-between md:hidden">
               <h2 className="text-lg font-bold text-brand-navy">Filters</h2>
               <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-brand-navy"><X className="h-5 w-5" /></button>

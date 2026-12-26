@@ -67,9 +67,9 @@ const ProductCard = ({ product }: { product: Product }) => {
             <span className="text-xs text-text-muted">{product.rating} ({product.reviews})</span>
           </div>
         )}
-        <div className="flex items-center justify-between pt-1">
-          <div className="flex items-center gap-2">
-            <span className="font-display text-lg font-bold text-brand-red">
+        <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <span className="block break-words font-display text-base font-bold text-brand-red sm:text-lg">
               {product.variants?.length ? "From " : ""}{formatCurrency(product.price)}
             </span>
             {product.originalPrice && (
@@ -77,9 +77,10 @@ const ProductCard = ({ product }: { product: Product }) => {
             )}
           </div>
           <button type="button" aria-label={product.variants?.length ? `Choose options for ${product.name}` : `Add ${product.name} to cart`} onClick={handleAdd}
-            className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-red text-brand-white transition-colors duration-200 hover:bg-brand-red-dark focus-visible:outline-brand-blue ${product.variants?.length ? "px-3 text-sm font-medium" : "w-11"}`}>
+            className={`flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-red px-3 text-sm font-medium text-brand-white transition-colors duration-200 hover:bg-brand-red-dark focus-visible:outline-brand-blue sm:w-11 sm:px-0 ${product.variants?.length ? "sm:w-auto sm:px-3" : ""}`}>
             <ShoppingCart className="h-4 w-4" />
-            {product.variants?.length && <span>Options</span>}
+            <span className="sm:hidden">{product.variants?.length ? "Options" : "Add"}</span>
+            {product.variants?.length && <span className="hidden sm:inline">Options</span>}
           </button>
         </div>
       </div>

@@ -189,14 +189,34 @@ app.post("/api/admin/product-images", async (c) => {
   return json(c, 201, { imagePath: `/api/product-images/${key.split("/").pop()}` });
 });
 
+app.delete("/api/admin/product-images/:file", async (c) => {
+  if (!(await requireAdmin(c))) return json(c, 401, { error: "Admin sign-in required" });
+  if (!c.env.IMAGES) return json(c, 503, { error: "Cloudflare R2 is not enabled yet" });
+
+  const file = c.req.param("file");
+  if (!/^([a-f0-9-]{36}\.(?:webp|jpg|png))$/.test(file)) {
+    return json(c, 400, { error: "Invalid product image filename" });
+  }
+
+  const key = `product-images/${file}`;
+  const object = await c.env.IMAGES.head(key);
+  if (!object) return json(c, 404, { error: "Image was not found" });
+  await c.env.IMAGES.delete(key);
+  return json(c, 200, { ok: true });
+});
+
 app.get("/api/product-images/:file", async (c) => {
   if (!c.env.IMAGES) return c.notFound();
-  const key = `product-images/${c.req.param("file")}`;
+  const file = c.req.param("file");
+  if (!/^([a-f0-9-]{36}\.(?:webp|jpg|png))$/.test(file)) return c.notFound();
+
+  const key = `product-images/${file}`;
   const object = await c.env.IMAGES.get(key);
   if (!object) return c.notFound();
   const headers = new Headers();
   object.writeHttpMetadata(headers);
   headers.set("cache-control", "public, max-age=31536000, immutable");
+  headers.set("x-content-type-options", "nosniff");
   return new Response(object.body, { headers });
 });
 

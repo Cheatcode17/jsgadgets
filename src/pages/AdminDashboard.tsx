@@ -12,6 +12,7 @@ import ProductImage from "@/components/ProductImage";
 import { getPhoneModelKeyForName, isIPhoneProduct, phoneModels } from "@/data/phoneModels";
 import { createVariantCombinations } from "@/data/productVariants";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const COLORS = ["var(--brand-red)", "var(--brand-blue)", "var(--brand-blue-light)", "var(--brand-navy)"];
 
@@ -287,23 +288,35 @@ const AdminDashboard = () => {
     setEditingId(null);
     setProductPhotoFile(null);
     setProductPhotoFiles([]);
+    setProductPhotoPreview("");
     setVariantStorageInput("");
     setVariantColorInput("");
-    setFormState(emptyProductForm);
+    setFormState({ ...emptyProductForm, images: [] });
     setIsFormOpen(true);
   };
 
   const handleOpenEdit = (product: Product) => {
     setEditingId(product.id);
     setProductPhotoFile(null);
+    setProductPhotoFiles([]);
+    setProductPhotoPreview("");
     setVariantStorageInput("");
     setVariantColorInput("");
+
+    const existingImages = [...new Set([
+      ...(Array.isArray(product.images) ? product.images : []),
+      product.unitPhotoPath,
+      product.image,
+    ].filter((image): image is string => Boolean(image) && image !== "/placeholder.svg"))];
+
     setFormState({
       ...product,
       originalPrice: product.originalPrice ?? 0,
       isDraft: product.isDraft ?? false,
       modelKey: product.modelKey ?? null,
       unitPhotoPath: product.unitPhotoPath ?? null,
+      images: existingImages,
+      image: existingImages[0] || product.image || "/placeholder.svg",
       specs: { ...product.specs },
     });
     setIsFormOpen(true);
@@ -374,18 +387,23 @@ const AdminDashboard = () => {
         const uploadResult = await uploadResponse.json();
         if (!uploadResponse.ok) throw new Error(uploadResult.error || "Could not upload the product photos");
 
-        if (isIPhone) {
-          if (!unitPhotoPath) unitPhotoPath = uploadResult.imagePath;
-        } else if (productImage === "/placeholder.svg" || galleryImages.length === 0) {
-          productImage = uploadResult.imagePath;
-        }
-
         if (!galleryImages.includes(uploadResult.imagePath)) {
           galleryImages.push(uploadResult.imagePath);
         }
+
+        if (galleryImages.length === 1 || productImage === "/placeholder.svg") {
+          productImage = uploadResult.imagePath;
+        }
+
+        if (isIPhone && !unitPhotoPath) unitPhotoPath = uploadResult.imagePath;
       }
 
       if (galleryImages.length === 0) galleryImages = productImage && productImage !== "/placeholder.svg" ? [productImage] : [];
+      if (galleryImages.length > 0) {
+        const [primaryImage] = galleryImages;
+        productImage = primaryImage;
+        if (isIPhone && !unitPhotoPath) unitPhotoPath = primaryImage;
+      }
 
       const cleanedProduct: Product = {
         ...formState,
@@ -504,7 +522,8 @@ const AdminDashboard = () => {
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-start justify-center bg-surface-light px-4 pt-24">
+      <div className="relative flex min-h-screen items-start justify-center bg-surface-light px-4 pt-24">
+        <div className="absolute right-4 top-4"><ThemeToggle /></div>
         <form onSubmit={handleLogin} className="w-full max-w-md space-y-5 rounded-2xl border border-border bg-brand-white p-7 shadow-lg">
           <div className="flex items-center gap-3">
             <div className="rounded-lg bg-brand-blue/10 p-3 text-brand-blue"><LockKeyhole className="h-5 w-5" /></div>
@@ -526,19 +545,20 @@ const AdminDashboard = () => {
   return (
     <main className="min-h-screen pt-24">
       <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div className="mb-8 flex flex-col gap-4">
           <div>
-            <h1 className="font-display text-3xl font-bold text-brand-navy">Admin Dashboard</h1>
+            <h1 className="font-display text-2xl font-bold text-brand-navy sm:text-3xl">Admin Dashboard</h1>
             <p className="text-sm text-text-muted">Johnson Gadgets Management</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            <div className="sm:order-none"><ThemeToggle /></div>
             {(["overview", "products", "orders", "content"] as const).map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${tab === t ? "bg-brand-blue text-brand-white shadow-sm" : "text-text-muted hover:bg-surface-light hover:text-brand-blue"}`}>
+                className={`min-h-11 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${tab === t ? "bg-brand-blue text-brand-white shadow-sm" : "border border-border text-text-muted hover:bg-surface-light hover:text-brand-blue"}`}>
                 {t === "content" ? "Site Content" : t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}
-            <Button variant="outline" size="sm" onClick={handleLogout} className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-brand-white"><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
+            <Button variant="outline" size="sm" onClick={handleLogout} className="col-span-2 min-h-11 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-brand-white sm:col-span-1"><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
           </div>
         </div>
 
@@ -622,7 +642,7 @@ const AdminDashboard = () => {
                 <h2 className="font-display text-xl font-semibold text-brand-navy">Product catalogue</h2>
                 <p className="mt-1 text-sm text-text-muted">Variants are grouped under one product and shown as choices on its shop page. Edit each option to set its price, stock, and photo.</p>
               </div>
-              <Button size="sm" className="bg-brand-red text-brand-white hover:bg-brand-red-dark" onClick={handleOpenAdd}><Plus className="h-4 w-4" /> Add a product</Button>
+              <Button size="sm" className="w-full bg-brand-red text-brand-white hover:bg-brand-red-dark sm:w-auto" onClick={handleOpenAdd}><Plus className="mr-1 h-4 w-4" /> Add a product</Button>
             </div>
 
             {isFormOpen && (
@@ -747,13 +767,104 @@ const AdminDashboard = () => {
                       <ProductImage
                         product={{
                           ...formState,
-                          image: productPhotoPreview || formState.image,
+                          image: productPhotoPreview || formState.images?.[0] || formState.image,
                           unitPhotoPath: productPhotoPreview || formState.unitPhotoPath,
                         }}
                         alt={`${formState.name || "Product"} photo preview`}
                         className="h-full w-full object-contain p-2"
                       />
                     </div>
+                    {Array.isArray(formState.images) && formState.images.length > 0 && (
+                      <div className="grid grid-cols-3 gap-2">
+                        {formState.images.map((image, index) => (
+                          <div key={image} className="relative aspect-square overflow-hidden rounded-lg border border-border bg-brand-white">
+                            <button
+                              type="button"
+                              aria-label={`Set image ${index + 1} as primary`}
+                              className="h-full w-full"
+                              onClick={() => {
+                                const nextImages = [...formState.images || []];
+                                const [primary] = nextImages.splice(index, 1);
+                                nextImages.unshift(primary);
+                                setFormState({ ...formState, images: nextImages, image: primary });
+                              }}
+                            >
+                              <img src={image} alt="" className="h-full w-full object-contain p-1" />
+                            </button>
+                            {index === 0 && (
+                              <span className="absolute left-1 top-1 rounded-full bg-brand-blue px-1.5 py-0.5 text-[10px] font-bold text-brand-white">Primary</span>
+                            )}
+                            <button
+                              type="button"
+                              aria-label={`Remove image ${index + 1}`}
+                              className="absolute right-1 top-1 rounded-full bg-brand-navy/90 px-1.5 py-0.5 text-xs font-bold text-brand-white"
+                              onClick={async () => {
+                                const nextImages = (formState.images || []).filter((_, imageIndex) => imageIndex !== index);
+                                setFormState({
+                                  ...formState,
+                                  images: nextImages,
+                                  image: nextImages[0] || "/placeholder.svg",
+                                  unitPhotoPath: isIPhone ? (nextImages[0] || null) : formState.unitPhotoPath,
+                                });
+
+                                const fileMatch = image.match(/^\/api\/product-images\/([a-f0-9-]{36}\.(?:webp|jpg|png))$/);
+                                if (!fileMatch) return;
+                                try {
+                                  const response = await fetch(`/api/admin/product-images/${fileMatch[1]}`, {
+                                    method: "DELETE",
+                                    credentials: "same-origin",
+                                  });
+                                  if (!response.ok) {
+                                    const result = await response.json().catch(() => ({}));
+                                    throw new Error(result.error || "Could not delete the image");
+                                  }
+                                } catch (error) {
+                                  toast.error(error instanceof Error ? error.message : "Could not delete the image");
+                                }
+                              }}
+                            >×</button>
+                            {formState.images && formState.images.length > 1 && (
+                              <div className="absolute bottom-1 left-1 right-1 flex justify-between gap-1">
+                                <button
+                                  type="button"
+                                  aria-label={`Move image ${index + 1} earlier`}
+                                  disabled={index === 0}
+                                  className="rounded bg-brand-white/95 px-2 text-xs font-bold text-brand-navy shadow disabled:opacity-30"
+                                  onClick={() => {
+                                    if (index === 0) return;
+                                    const nextImages = [...formState.images || []];
+                                    [nextImages[index - 1], nextImages[index]] = [nextImages[index], nextImages[index - 1]];
+                                    setFormState({
+                                      ...formState,
+                                      images: nextImages,
+                                      image: nextImages[0],
+                                      unitPhotoPath: isIPhone ? nextImages[0] : formState.unitPhotoPath,
+                                    });
+                                  }}
+                                >←</button>
+                                <button
+                                  type="button"
+                                  aria-label={`Move image ${index + 1} later`}
+                                  disabled={index === formState.images.length - 1}
+                                  className="rounded bg-brand-white/95 px-2 text-xs font-bold text-brand-navy shadow disabled:opacity-30"
+                                  onClick={() => {
+                                    if (index === formState.images.length - 1) return;
+                                    const nextImages = [...formState.images || []];
+                                    [nextImages[index], nextImages[index + 1]] = [nextImages[index + 1], nextImages[index]];
+                                    setFormState({
+                                      ...formState,
+                                      images: nextImages,
+                                      image: nextImages[0],
+                                      unitPhotoPath: isIPhone ? nextImages[0] : formState.unitPhotoPath,
+                                    });
+                                  }}
+                                >→</button>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-blue px-3 py-2 text-center text-sm font-medium text-brand-white transition-colors hover:bg-brand-blue/90">
                       <ImagePlus className="h-4 w-4" />
                       {productPhotoFiles.length > 0 || productPhotoFile ? "Choose different photos" : editingId ? "Upload or replace photos" : "Choose product photos"}
@@ -763,6 +874,7 @@ const AdminDashboard = () => {
                         accept=".webp,.jpg,.jpeg,.png,image/webp,image/jpeg,image/png"
                         onChange={(event) => {
                           const files = Array.from(event.target.files || []);
+                          if (files.length === 0) return;
                           setProductPhotoFiles(files);
                           setProductPhotoFile(files[0] || null);
                         }}
@@ -800,9 +912,9 @@ const AdminDashboard = () => {
                   </aside>
                 </div>
 
-                <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
-                  <Button variant="outline" className="border-border text-foreground" onClick={() => setIsFormOpen(false)}>Cancel</Button>
-                  <Button disabled={saving} className="bg-brand-red text-brand-white hover:bg-brand-red-dark" onClick={handleSave}>{saving ? "Saving product..." : editingId ? "Save product changes" : "Add product to store"}</Button>
+                <div className="sticky bottom-0 z-20 -mx-4 flex flex-col-reverse gap-2 border-t border-border bg-card px-4 py-3 sm:static sm:mx-0 sm:flex-row sm:justify-end sm:bg-transparent sm:px-0">
+                  <Button variant="outline" className="min-h-11 w-full border-border text-foreground sm:w-auto" onClick={() => setIsFormOpen(false)}>Cancel</Button>
+                  <Button disabled={saving} className="min-h-11 w-full bg-brand-red text-brand-white hover:bg-brand-red-dark sm:w-auto" onClick={handleSave}>{saving ? "Saving product..." : editingId ? "Save product changes" : "Add product to store"}</Button>
                 </div>
               </div>
             )}
