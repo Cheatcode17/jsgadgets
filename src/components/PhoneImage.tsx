@@ -35,6 +35,7 @@ const PhoneImage = ({ modelKey, unitPhotoUrl, alt, className }: PhoneImageProps)
       alt={alt}
       className={className || "aspect-square h-full w-full object-contain"}
       loading="lazy"
+      decoding="async"
       onError={() => setFailedPaths((paths) => paths.includes(src) ? paths : [...paths, src])}
     />
   );

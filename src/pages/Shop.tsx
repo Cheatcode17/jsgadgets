@@ -62,7 +62,7 @@ const Shop = () => {
   const clearFilters = () => { setSelectedCategory(""); setSelectedBrand(""); setPriceRange([0, 5000000]); setSortBy("Default"); setSearch(""); };
 
   return (
-    <main className="min-h-screen pt-24">
+    <main className="page-shell">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 flex items-center justify-between gap-4">
           <div>
@@ -78,7 +78,13 @@ const Shop = () => {
 
         <div className="flex flex-col gap-8 md:flex-row">
           {/* Filters Sidebar */}
-          <aside className={`${showFilters ? "block" : "hidden"} md:block w-full md:w-64 shrink-0 space-y-6`}>
+          {showFilters && <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="fixed inset-0 z-40 bg-brand-navy/35 backdrop-blur-sm md:hidden" />}
+          <aside className={`${showFilters ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-50 w-[min(88vw,320px)] overflow-y-auto bg-brand-white p-4 shadow-2xl transition-transform duration-200 md:static md:z-auto md:block md:w-64 md:translate-x-0 md:overflow-visible md:bg-transparent md:p-0 md:shadow-none md:transition-none`} aria-label="Product filters">
+            <div className="mb-3 flex items-center justify-between md:hidden">
+              <h2 className="text-lg font-bold text-brand-navy">Filters</h2>
+              <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-brand-navy"><X className="h-5 w-5" /></button>
+            </div>
+
             <div className="space-y-5 rounded-2xl border border-border bg-surface-light p-5">
               <input
                 type="text"
@@ -129,7 +135,7 @@ const Shop = () => {
           {/* Product Grid */}
           <div className="flex-1">
             {filtered.length > 0 ? (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-5 xl:grid-cols-3">
                 {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
               </div>
             ) : (

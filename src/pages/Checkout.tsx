@@ -281,10 +281,10 @@ const Checkout = () => {
         <div className="flex items-center justify-center gap-2 sm:gap-4 mb-10">
           {steps.map((s, i) => (
             <div key={s.id} className="flex items-center gap-2">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${step >= s.id ? "border-brand-red bg-brand-red text-brand-white" : "border-border text-text-muted"}`}>
+              <div aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${step >= s.id ? "border-brand-red bg-brand-red text-brand-white" : "border-border text-text-muted"}`}>
                 {step > s.id ? <Check className="h-4 w-4" /> : <s.icon className="h-4 w-4" />}
               </div>
-              <span className={`hidden text-sm font-medium sm:inline ${step >= s.id ? "text-brand-navy" : "text-text-muted"}`}>{s.label}</span>
+              <span aria-current={step === s.id ? "step" : undefined} className={`text-xs font-semibold sm:text-sm ${step >= s.id ? "text-brand-navy" : "text-text-muted"}`}>{s.label}</span>
               {i < steps.length - 1 && <div className={`h-0.5 w-8 sm:w-12 ${step > s.id ? "bg-brand-red" : "bg-border"}`} />}
             </div>
           ))}
@@ -362,16 +362,32 @@ const Checkout = () => {
               <div className="space-y-4 rounded-2xl border border-border bg-brand-white p-6 shadow-sm animate-fade-in">
                 <h2 className="font-display text-lg font-semibold text-brand-navy">Shipping Information</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input placeholder="First Name" value={shipping.firstName} onChange={(e) => setShipping({ ...shipping, firstName: e.target.value })} className={inputClass} />
-                  <input placeholder="Last Name" value={shipping.lastName} onChange={(e) => setShipping({ ...shipping, lastName: e.target.value })} className={inputClass} />
-                  <input placeholder="Email" type="email" value={shipping.email} onChange={(e) => setShipping({ ...shipping, email: e.target.value })} className={inputClass} />
-                  <input placeholder="Phone" value={shipping.phone} onChange={(e) => setShipping({ ...shipping, phone: e.target.value })} className={inputClass} />
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">First name
+                    <input autoComplete="given-name" required placeholder="e.g. Ada" value={shipping.firstName} onChange={(e) => setShipping({ ...shipping, firstName: e.target.value })} className={inputClass} />
+                  </label>
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">Last name
+                    <input autoComplete="family-name" required placeholder="e.g. Okafor" value={shipping.lastName} onChange={(e) => setShipping({ ...shipping, lastName: e.target.value })} className={inputClass} />
+                  </label>
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">Email
+                    <input autoComplete="email" inputMode="email" type="email" required placeholder="you@example.com" value={shipping.email} onChange={(e) => setShipping({ ...shipping, email: e.target.value })} className={inputClass} />
+                  </label>
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">Phone
+                    <input autoComplete="tel" inputMode="tel" required placeholder="0800 000 0000" value={shipping.phone} onChange={(e) => setShipping({ ...shipping, phone: e.target.value })} className={inputClass} />
+                  </label>
                 </div>
-                <input placeholder="Street Address" value={shipping.address} onChange={(e) => setShipping({ ...shipping, address: e.target.value })} className={inputClass} />
+                <label className="space-y-1.5 text-sm font-medium text-brand-navy">Street address
+                  <input autoComplete="street-address" required placeholder="House number and street" value={shipping.address} onChange={(e) => setShipping({ ...shipping, address: e.target.value })} className={inputClass} />
+                </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <input placeholder="City" value={shipping.city} onChange={(e) => setShipping({ ...shipping, city: e.target.value })} className={inputClass} />
-                  <input placeholder="State" value={shipping.state} onChange={(e) => setShipping({ ...shipping, state: e.target.value })} className={inputClass} />
-                  <input placeholder="ZIP Code" value={shipping.zip} onChange={(e) => setShipping({ ...shipping, zip: e.target.value })} className={inputClass} />
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">City
+                    <input autoComplete="address-level2" required placeholder="Lagos" value={shipping.city} onChange={(e) => setShipping({ ...shipping, city: e.target.value })} className={inputClass} />
+                  </label>
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">State
+                    <input autoComplete="address-level1" required placeholder="Lagos" value={shipping.state} onChange={(e) => setShipping({ ...shipping, state: e.target.value })} className={inputClass} />
+                  </label>
+                  <label className="space-y-1.5 text-sm font-medium text-brand-navy">ZIP / postal code
+                    <input autoComplete="postal-code" inputMode="numeric" placeholder="100001" value={shipping.zip} onChange={(e) => setShipping({ ...shipping, zip: e.target.value })} className={inputClass} />
+                  </label>
                 </div>
                 <div className="flex justify-end pt-2">
                   <Button onClick={goToReview} className="bg-brand-red text-brand-white hover:bg-brand-red-dark">Review Order</Button>

@@ -532,8 +532,8 @@ const AdminDashboard = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {(["overview", "products", "orders", "content"] as const).map((t) => (
-              <button key={t} onClick={() => setTab(t)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${tab === t ? "bg-brand-blue text-brand-white" : "text-text-muted hover:bg-surface-light hover:text-brand-blue"}`}>
+              <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
+                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${tab === t ? "bg-brand-blue text-brand-white shadow-sm" : "text-text-muted hover:bg-surface-light hover:text-brand-blue"}`}>
                 {t === "content" ? "Site Content" : t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}

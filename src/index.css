@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,22 +6,22 @@
 
 @layer base {
   :root {
-    --brand-red: #D9141C;
-    --brand-red-dark: #B00E15;
-    --brand-blue: #1E6FE0;
-    --brand-blue-light: #5DB4F5;
-    --brand-navy: #0A1230;
+    --brand-red: #E11D48;
+    --brand-red-dark: #BE123C;
+    --brand-blue: #2563EB;
+    --brand-blue-light: #60A5FA;
+    --brand-navy: #0B1220;
     --brand-white: #FFFFFF;
-    --surface-light: #F4F7FC;
-    --text-muted: #5B6478;
+    --surface-light: #F5F7FB;
+    --text-muted: #64748B;
 
-    --brand-red-hsl: 358 83% 46%;
-    --brand-red-dark-hsl: 358 85% 37%;
-    --brand-blue-hsl: 217 76% 50%;
-    --brand-blue-light-hsl: 205 87% 66%;
-    --brand-navy-hsl: 227 65% 11%;
-    --surface-light-hsl: 220 57% 97%;
-    --text-muted-hsl: 221 13% 41%;
+    --brand-red-hsl: 345 84% 49%;
+    --brand-red-dark-hsl: 343 84% 41%;
+    --brand-blue-hsl: 221 83% 53%;
+    --brand-blue-light-hsl: 213 94% 68%;
+    --brand-navy-hsl: 222 47% 9%;
+    --surface-light-hsl: 220 33% 97%;
+    --text-muted-hsl: 215 16% 47%;
 
     --background: 0 0% 100%;
     --foreground: var(--brand-navy-hsl);
@@ -44,9 +44,9 @@
     --ring: var(--brand-blue-hsl);
     --radius: 0.875rem;
 
-    --font-heading: 'Oswald', sans-serif;
-    --font-accent: 'Playfair Display', serif;
-    --font-body: 'Poppins', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+    --font-accent: 'DM Serif Display', serif;
+    --font-body: 'Manrope', sans-serif;
 
     --sidebar-background: var(--brand-navy-hsl);
     --sidebar-foreground: 0 0% 100%;
@@ -86,7 +86,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
-    text-transform: uppercase;
+    text-transform: none;
+    letter-spacing: -0.025em;
     line-height: 1.12;
   }
 
@@ -109,8 +110,30 @@
   .glass-card {
     @apply bg-card border border-border rounded-2xl shadow-sm;
   }
+  .premium-card {
+    @apply rounded-2xl border border-border/80 bg-brand-white shadow-[0_10px_35px_rgba(15,23,42,0.06)] transition-all duration-200;
+  }
+  .premium-card:hover {
+    border-color: hsl(var(--brand-blue-hsl) / 0.28);
+    box-shadow: 0 16px 42px rgba(15, 23, 42, 0.09);
+  }
+  .page-shell {
+    @apply min-h-screen pt-24;
+  }
+  .page-heading {
+    @apply text-balance text-3xl font-extrabold tracking-tight text-brand-navy md:text-4xl;
+  }
+  .section-heading {
+    @apply text-balance text-2xl font-extrabold tracking-tight text-brand-navy md:text-3xl;
+  }
+  .section-kicker {
+    @apply text-xs font-extrabold uppercase tracking-[0.18em] text-brand-red;
+  }
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-brand-navy px-4 py-3 text-sm font-bold text-brand-white shadow-xl transition-transform focus:translate-y-0;
+  }
   .brand-hero {
-    background: linear-gradient(120deg, var(--brand-navy), var(--brand-blue));
+    background: linear-gradient(135deg, #0B1220 0%, #111D38 62%, #1E3A8A 100%);
     color: var(--brand-white);
   }
 }

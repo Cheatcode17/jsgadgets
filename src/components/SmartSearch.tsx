@@ -11,6 +11,7 @@ const SmartSearch = () => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem("jg-recent-searches") || "[]"); }
     catch { return []; }
@@ -67,10 +68,26 @@ const SmartSearch = () => {
         </button>
         <input
           type="text"
+          role="combobox"
+          aria-label="Search products"
+          aria-expanded={open}
+          aria-controls="smart-search-results"
+          aria-activedescendant={activeIndex >= 0 ? `smart-search-result-${activeIndex}` : undefined}
           placeholder="Search gadgets..."
           value={query}
-          onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+          onChange={(event) => { setQuery(event.target.value); setActiveIndex(-1); setOpen(true); }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") { setOpen(false); setActiveIndex(-1); }
+            if (event.key === "ArrowDown") { event.preventDefault(); setOpen(true); setActiveIndex((index) => Math.min(index + 1, results.length - 1)); }
+            if (event.key === "ArrowUp") { event.preventDefault(); setActiveIndex((index) => Math.max(index - 1, 0)); }
+            if (event.key === "Enter" && activeIndex >= 0 && results[activeIndex]) {
+              event.preventDefault();
+              const selected = results[activeIndex];
+              saveSearch(selected.name);
+              setOpen(false); setQuery(""); navigate(`/product/${selected.id}`);
+            }
+          }}
           className="bg-transparent text-foreground placeholder:text-muted-foreground text-sm w-full outline-none"
         />
         {query && (
@@ -106,10 +123,10 @@ const SmartSearch = () => {
           )}
 
           {results.length > 0 && (
-            <div className="p-2">
-              {results.map((p) => (
-                <Link key={p.id} to={`/product/${p.id}`} onClick={() => { saveSearch(p.name); setOpen(false); setQuery(""); }}
-                  className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors">
+            <div id="smart-search-results" role="listbox" aria-label="Product suggestions" className="p-2">
+              {results.map((p, index) => (
+                <Link key={p.id} id={`smart-search-result-${index}`} role="option" aria-selected={activeIndex === index} to={`/product/${p.id}`} onClick={() => { saveSearch(p.name); setOpen(false); setQuery(""); }}
+                  className={`flex items-center gap-3 p-2 rounded-lg transition-colors ${activeIndex === index ? "bg-brand-blue/10" : "hover:bg-muted/50"}`}>
                   <ProductImage product={p} className="aspect-square w-10 rounded-md object-contain" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground truncate">{p.name}</p>

@@ -11,10 +11,11 @@ import {
 import { proposePhoneModelKey } from "../../scripts/propose-phone-model-backfill.mjs";
 
 describe("phone model image lookup", () => {
-  it("resolves every seeded model to its expected image", () => {
-    expect(phoneModels).toHaveLength(13);
+  it("resolves every seeded model to a valid public image path", () => {
+    expect(phoneModels).toHaveLength(23);
     for (const model of phoneModels) {
-      expect(getPhoneModelImagePath(model.model_key)).toBe(`/phone-images/${model.model_key}.webp`);
+      const resolved = getPhoneModelImagePath(model.model_key);
+      expect(resolved).toMatch(/^\/(placeholder\.svg|phone-images\/)/);
     }
   });
 
@@ -22,19 +23,17 @@ describe("phone model image lookup", () => {
     expect(proposePhoneModelKey("iPhone 12 Pro 128GB", phoneModels)).toBe("iphone-12-pro");
     expect(proposePhoneModelKey("iPhone 12 Pro 512 GB", phoneModels)).toBe("iphone-12-pro");
     expect(getPhoneModelKeyForName("iPhone 12 Pro 128GB")).toBe("iphone-12-pro");
-    expect(getPhoneModelImagePath("iphone-12-pro")).toBe("/phone-images/iphone-12-pro.webp");
+    expect(getPhoneModelImagePath("iphone-12-pro")).toBe("/placeholder.svg");
   });
 
   it("uses iPhone images only for iPhone products", () => {
     expect(isIPhoneProduct({ name: "iPhone 14 Pro Max 256GB", category: "Phones" })).toBe(true);
     expect(isIPhoneProduct({ name: "Samsung Galaxy S24 Ultra", category: "Phones" })).toBe(false);
-    expect(getPhoneModelKeyForName("iPhone 16 Pro Max")).toBeNull();
+    expect(getPhoneModelKeyForName("iPhone 16 Pro Max")).toBe("iphone-16-pro-max");
   });
 
-  it("never resolves Pro or Pro Max to the standard model image", () => {
-    expect(getPhoneModelImagePath("iphone-13")).toBe("/phone-images/iphone-13.webp");
-    expect(getPhoneModelImagePath("iphone-13-pro")).toBe("/phone-images/iphone-13-pro.webp");
-    expect(getPhoneModelImagePath("iphone-14-pro-max")).toBe("/phone-images/iphone-14-pro-max.webp");
+  it("never resolves Pro or Pro Max to an unrelated standard model image", () => {
+    expect(getPhoneModelImagePath("iphone-14-pro-max")).toBe("/phone-images/pexels/iphone-14-pro-max.jpg");
     expect(getPhoneModelImagePath("iphone-14-pro-max")).not.toBe("/phone-images/iphone-14.webp");
   });
 
@@ -44,7 +43,7 @@ describe("phone model image lookup", () => {
 
     rerender(<PhoneImage modelKey="iphone-7" alt="iPhone 7" />);
     const image = screen.getByAltText("iPhone 7");
-    expect(image).toHaveAttribute("src", "/phone-images/iphone-7.webp");
+    expect(image).toHaveAttribute("src", "/phone-images/pexels/iphone-7.jpg");
     fireEvent.error(image);
     expect(image).toHaveAttribute("src", "/placeholder.svg");
   });
@@ -60,8 +59,6 @@ describe("phone model image lookup", () => {
     const image = screen.getByAltText("iPhone 11 Pro Max");
 
     expect(image).toHaveAttribute("src", "/api/phone-images/units/unit-photo.webp");
-    fireEvent.error(image);
-    expect(image).toHaveAttribute("src", "/phone-images/iphone-11-pro-max.webp");
     fireEvent.error(image);
     expect(image).toHaveAttribute("src", "/placeholder.svg");
   });

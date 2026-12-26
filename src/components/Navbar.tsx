@@ -1,30 +1,49 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ShoppingCart, Menu, X, Heart, BarChart3 } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import { useComparison } from "@/contexts/ComparisonContext";
 import SmartSearch from "@/components/SmartSearch";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Navbar = () => {
   const { totalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
   const { items: comparisonItems } = useComparison();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-brand-white/95 shadow-sm backdrop-blur-md">
-      <div className="container mx-auto flex h-[76px] items-center justify-between gap-4 px-4">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-brand-white/92 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+      <div className="container mx-auto flex h-[72px] items-center justify-between gap-4 px-4">
         <Link to="/" aria-label="Home" className="group flex shrink-0 items-center">
           <img src="/logo.png" alt="Johnson Gadgets and Accessories" className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14" />
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <Link to="/" className="text-sm font-semibold text-brand-navy transition-colors hover:text-brand-blue">Home</Link>
-          <Link to="/shop" className="text-sm font-semibold text-brand-navy transition-colors hover:text-brand-blue">Shop</Link>
-          <Link to="/blog" className="text-sm font-semibold text-brand-navy transition-colors hover:text-brand-blue">Blog</Link>
-          <Link to="/about" className="text-sm font-semibold text-brand-navy transition-colors hover:text-brand-blue">About</Link>
-          <Link to="/contact" className="text-sm font-semibold text-brand-navy transition-colors hover:text-brand-blue">Contact</Link>
+        <div className="hidden items-center gap-1 lg:flex">
+          {[
+            ["/", "Home"], ["/shop", "Shop"], ["/blog", "Journal"], ["/about", "About"], ["/contact", "Contact"]
+          ].map(([to, label]) => {
+            const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
+            return (
+              <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${active ? "bg-brand-blue/10 text-brand-blue" : "text-brand-navy/75 hover:bg-surface-light hover:text-brand-navy"}`}>{label}</Link>
+            );
+          })}
         </div>
 
         <div className="hidden max-w-xs flex-1 xl:block">
@@ -64,7 +83,7 @@ const Navbar = () => {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-navigation" className="border-t border-border bg-brand-white shadow-lg animate-fade-in lg:hidden">
+        <div id="mobile-navigation" className="fixed inset-x-0 bottom-0 top-[72px] border-t border-border bg-brand-white px-1 shadow-2xl animate-fade-in lg:hidden">
           <div className="container mx-auto space-y-3 px-4 py-4">
             <div className="pb-3"><SmartSearch /></div>
             {[
@@ -72,7 +91,7 @@ const Navbar = () => {
               { to: "/about", label: "About Us" }, { to: "/contact", label: "Contact Us" },
               { to: "/wishlist", label: "Wishlist" }, { to: "/compare", label: "Compare" },
             ].map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="block rounded-md py-2 text-sm font-semibold text-brand-navy transition-colors hover:bg-surface-light hover:text-brand-blue">{l.label}</Link>
+              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className={`block rounded-md py-2 text-sm font-semibold transition-colors hover:bg-surface-light hover:text-brand-blue ${location.pathname === l.to ? 'bg-surface-light text-brand-blue' : 'text-brand-navy'}`}>{l.label}</Link>
             ))}
             <Link to="/shop" onClick={() => setMobileOpen(false)} className="inline-flex rounded-md bg-brand-red px-5 py-3 text-sm font-bold text-brand-white hover:bg-brand-red-dark">Shop Now</Link>
           </div>

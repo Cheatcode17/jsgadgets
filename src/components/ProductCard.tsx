@@ -35,7 +35,7 @@ const ProductCard = ({ product }: { product: Product }) => {
   };
 
   return (
-    <article className="group relative overflow-hidden rounded-lg border border-border bg-brand-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/40 hover:shadow-xl hover:shadow-brand-blue/10">
+    <article className="premium-card group relative overflow-hidden">
       {product.badge && (
         <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-brand-white shadow-sm">
           {product.badge}
@@ -58,7 +58,7 @@ const ProductCard = ({ product }: { product: Product }) => {
 
       <div className="p-4 space-y-2">
         <p className="text-xs font-medium text-text-muted">{product.brand}</p>
-        <Link to={`/product/${product.id}`} className="block min-h-10 truncate font-display font-semibold leading-5 text-brand-navy hover:text-brand-blue">
+        <Link to={`/product/${product.id}`} className="block min-h-10 font-display text-sm font-bold leading-5 text-brand-navy line-clamp-2 hover:text-brand-blue">
           <h3>{product.name}</h3>
         </Link>
         {(product.rating > 0 || product.reviews > 0) && (

@@ -41,7 +41,7 @@ const Cart = () => {
   }
 
   return (
-    <main className="min-h-screen pt-24">
+    <main className="page-shell">
       <div className="container mx-auto px-4 py-8">
         <Link to="/shop" className="mb-6 inline-flex items-center text-sm text-text-muted transition-colors hover:text-brand-blue">
           <ArrowLeft className="h-4 w-4 mr-1" /> Continue Shopping
@@ -54,7 +54,7 @@ const Cart = () => {
               const displayProduct = variant ? getProductWithVariant(product, variant) : product;
               const variantLabel = variant ? getVariantOptionsLabel(variant) : "";
               return (
-              <div key={getCartItemKey(product.id, variant?.id)} className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-brand-white p-4 shadow-sm sm:flex-row sm:items-center">
+              <div key={getCartItemKey(product.id, variant?.id)} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-2xl border border-border bg-brand-white p-3 shadow-sm sm:grid-cols-[88px_minmax(0,1fr)_auto_auto] sm:items-center sm:gap-4 sm:p-4">
                 <Link to={`/product/${product.id}`}>
                   <ProductImage product={displayProduct} className="aspect-square h-20 w-20 rounded-xl bg-surface-light object-contain" />
                 </Link>

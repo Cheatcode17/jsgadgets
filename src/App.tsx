@@ -91,6 +91,42 @@ const MetadataUpdater = () => {
   return null;
 };
 
+const AppShell = () => {
+  const location = useLocation();
+  const isAdmin = location.pathname === "/admin";
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [location.pathname]);
+
+  return (
+    <>
+      {!isAdmin && <a className="skip-link" href="#main-content">Skip to content</a>}
+      <MetadataUpdater />
+      <Toaster />
+      <Sonner />
+      {!isAdmin && <Navbar />}
+      <div id="main-content" tabIndex={-1} className="outline-none">
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/compare" element={<Comparison />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+      {!isAdmin && <Footer />}
+    </>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -99,25 +135,7 @@ const App = () => (
           <ComparisonProvider>
             <SiteDataProvider>
               <BrowserRouter>
-                <MetadataUpdater />
-                <Toaster />
-                <Sonner />
-                <Navbar />
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/shop" element={<Shop />} />
-                  <Route path="/product/:id" element={<ProductDetail />} />
-                  <Route path="/cart" element={<Cart />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  <Route path="/wishlist" element={<Wishlist />} />
-                  <Route path="/compare" element={<Comparison />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/admin" element={<AdminDashboard />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-                <Footer />
+                <AppShell />
               </BrowserRouter>
             </SiteDataProvider>
           </ComparisonProvider>

@@ -21,8 +21,7 @@ const ProductImage = ({ product, alt = product.name, className, loading = "lazy"
     );
   }
 
-  const legacyClassName = className?.replace(/\bobject-contain\b/g, "object-cover");
-  return <img src={product.image || "/placeholder.svg"} alt={alt} className={legacyClassName} loading={loading} />;
+  return <img src={product.image || "/placeholder.svg"} alt={alt} className={className || "h-full w-full object-contain"} loading={loading} decoding="async" />;
 };
 
 export default ProductImage;
