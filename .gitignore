@@ -27,3 +27,5 @@ server/site-content.json
 *.njsproj
 *.sln
 *.sw?
+
+.wrangler/

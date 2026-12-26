@@ -16,7 +16,8 @@
     "test:server": "node --test server/admin-auth.test.mjs server/catalog.test.mjs server/paystack.test.mjs scripts/propose-phone-model-backfill.test.mjs",
     "test:watch": "vitest",
     "start": "node server/index.mjs",
-    "admin:user": "node server/manage-admin.mjs"
+    "admin:user": "node server/manage-admin.mjs",
+    "deploy:cloudflare": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -53,6 +54,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.6.0",
+    "hono": "^4.6.0",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.462.0",
     "next-themes": "^0.3.0",
@@ -89,6 +91,7 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
     "vite": "^6.0.0",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "wrangler": "^4.177.0"
   }
 }

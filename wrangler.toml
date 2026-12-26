@@ -1,0 +1,21 @@
+name = "johnsongadgetsandaccessories"
+main = "worker.ts"
+compatibility_date = "2026-12-26"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "johnson-gadgets-hub"
+database_id = "762c6429-9f8b-4a86-b317-21150bba399a"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "johnson-gadgets-hub-images"
+
+[vars]
+PAYSTACK_CALLBACK_URL = "https://johnsongadgetsandaccessories.michelakerele.workers.dev/checkout"
