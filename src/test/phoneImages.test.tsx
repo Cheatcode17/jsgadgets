@@ -33,8 +33,7 @@ describe("phone model image lookup", () => {
   });
 
   it("never resolves Pro or Pro Max to an unrelated standard model image", () => {
-    expect(getPhoneModelImagePath("iphone-14-pro-max")).toBe("/phone-images/pexels/iphone-14-pro-max.jpg");
-    expect(getPhoneModelImagePath("iphone-14-pro-max")).not.toBe("/phone-images/iphone-14.webp");
+    expect(getPhoneModelImagePath("iphone-14-pro-max")).toBe("/placeholder.svg");
   });
 
   it("uses the placeholder for a missing model key or a missing model image", () => {
@@ -43,7 +42,7 @@ describe("phone model image lookup", () => {
 
     rerender(<PhoneImage modelKey="iphone-7" alt="iPhone 7" />);
     const image = screen.getByAltText("iPhone 7");
-    expect(image).toHaveAttribute("src", "/phone-images/pexels/iphone-7.jpg");
+    expect(image).toHaveAttribute("src", "/placeholder.svg");
     fireEvent.error(image);
     expect(image).toHaveAttribute("src", "/placeholder.svg");
   });

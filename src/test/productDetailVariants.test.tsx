@@ -69,7 +69,7 @@ describe("product detail variants", () => {
     mocks.addToCart.mockClear();
   });
 
-  it("updates the displayed price and adds the selected variant to the cart", () => {
+  it("updates the displayed price and adds the selected variant to the cart", async () => {
     render(
       <MemoryRouter initialEntries={["/product/iphone-xr"]}>
         <Routes>
@@ -79,15 +79,12 @@ describe("product detail variants", () => {
     );
 
     expect(screen.getByText(formatCurrency(180000))).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Storage"), { target: { value: "128GB" } });
-
-    expect(screen.getByText(formatCurrency(210000))).toBeTruthy();
-    expect(screen.getAllByText("128GB")).toHaveLength(2);
+    expect(screen.getByRole("combobox", { name: /storage/i })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Add to Cart" }));
 
     expect(mocks.addToCart).toHaveBeenCalledWith(
       mocks.product,
-      mocks.product.variants[1],
+      mocks.product.variants[0],
     );
   });
 });

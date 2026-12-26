@@ -2,10 +2,12 @@ import fs from "node:fs";
 
 const sqlString = (value) => `'${String(value ?? "").replace(/'/g, "''")}'`;
 
-const products = JSON.parse(fs.readFileSync("server/products.json", "utf8"));
-const orders = JSON.parse(fs.readFileSync("server/orders.json", "utf8"));
-const users = JSON.parse(fs.readFileSync("server/admin-users.json", "utf8"));
-const siteContent = JSON.parse(fs.readFileSync("server/site-content.json", "utf8"));
+const readJson = (path) => JSON.parse(fs.readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+
+const products = readJson("server/products.json");
+const orders = readJson("server/orders.json");
+const users = readJson("server/admin-users.json");
+const siteContent = readJson("server/site-content.json");
 
 if (!Array.isArray(products)) throw new Error("server/products.json must be an array");
 

@@ -1,6 +1,7 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Star, ShoppingCart, Zap, ArrowLeft, Check, X as XIcon, Heart, BarChart3, ShieldCheck, Truck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSiteData } from "@/contexts/SiteDataContext";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
@@ -142,13 +143,14 @@ const ProductDetail = () => {
                     return (
                       <label key={key} className="space-y-1.5 text-sm font-medium text-brand-navy">
                         {key === "Color" ? "Colour" : key}
-                        <select
-                          value={selectedVariant?.options[key] || ""}
-                          onChange={(event) => selectVariantOption(key, event.target.value)}
-                          className="w-full rounded-lg border border-border bg-brand-white px-3 py-2.5 text-brand-navy"
-                        >
-                          {values.map((value) => <option key={value} value={value}>{value}</option>)}
-                        </select>
+                        <Select value={selectedVariant?.options[key] || ""} onValueChange={(value) => selectVariantOption(key, value)}>
+                          <SelectTrigger className="h-11 w-full rounded-lg border-border bg-brand-white text-brand-navy">
+                            <SelectValue placeholder={`Choose ${key === "Color" ? "colour" : key}`} />
+                          </SelectTrigger>
+                          <SelectContent position="popper" className="z-[80]">
+                            {values.map((value) => <SelectItem key={value} value={value}>{value}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
                       </label>
                     );
                   })}

@@ -57,13 +57,357 @@
       ]
     },
     {
+      "id": "apple-iphone-11",
+      "name": "iPhone 11",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 250000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-11",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 11. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 250000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-11-64gb",
+          "options": {
+            "Storage": "64GB"
+          },
+          "price": 250000,
+          "originalPrice": 250000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-11-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 290000,
+          "originalPrice": 290000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-11-pro",
+      "name": "iPhone 11 Pro",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 320000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-11-pro",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 11 Pro. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 320000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-11-pro-64gb",
+          "options": {
+            "Storage": "64GB"
+          },
+          "price": 320000,
+          "originalPrice": 320000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-11-pro-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 350000,
+          "originalPrice": 350000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-11-pro-max",
+      "name": "iPhone 11 Pro Max",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 350000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-11-pro-max",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 11 Pro Max. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 350000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-11-pro-max-64gb",
+          "options": {
+            "Storage": "64GB"
+          },
+          "price": 350000,
+          "originalPrice": 350000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-11-pro-max-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 400000,
+          "originalPrice": 400000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-12",
+      "name": "iPhone 12",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 290000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-12",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 12. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 290000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-12-64gb",
+          "options": {
+            "Storage": "64GB"
+          },
+          "price": 290000,
+          "originalPrice": 290000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-12-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 350000,
+          "originalPrice": 350000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-12-pro",
+      "name": "iPhone 12 Pro",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 400000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-12-pro",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 12 Pro. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 400000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-12-pro-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 400000,
+          "originalPrice": 400000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-12-pro-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 450000,
+          "originalPrice": 450000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-12-pro-max",
+      "name": "iPhone 12 Pro Max",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 470000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-12-pro-max",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 12 Pro Max. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 470000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-12-pro-max-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 470000,
+          "originalPrice": 470000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-12-pro-max-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 530000,
+          "originalPrice": 530000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-13",
+      "name": "iPhone 13",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 420000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-13",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 13. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 420000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-13-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 420000,
+          "originalPrice": 420000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-13-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 470000,
+          "originalPrice": 470000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-13-pro",
+      "name": "iPhone 13 Pro",
+      "brand": "Apple",
+      "category": "Phones",
+      "price": 520000,
+      "image": "/placeholder.svg",
+      "modelKey": "apple-iphone-13-pro",
+      "unitPhotoPath": null,
+      "rating": 0,
+      "reviews": 0,
+      "description": "UK-used Apple iPhone 13 Pro. Confirm the exact unit configuration, condition, and availability before purchase.",
+      "inStock": true,
+      "isDraft": false,
+      "originalPrice": 520000,
+      "specs": {
+        "Condition": "UK Used"
+      },
+      "variants": [
+        {
+          "id": "apple-iphone-13-pro-128gb",
+          "options": {
+            "Storage": "128GB"
+          },
+          "price": 520000,
+          "originalPrice": 520000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        },
+        {
+          "id": "apple-iphone-13-pro-256gb",
+          "options": {
+            "Storage": "256GB"
+          },
+          "price": 570000,
+          "originalPrice": 570000,
+          "image": "/placeholder.svg",
+          "unitPhotoPath": null,
+          "inStock": true
+        }
+      ]
+    },
+    {
       "id": "iphone-7",
       "name": "iPhone 7",
       "brand": "Apple",
       "category": "Phones",
       "price": 85000,
       "originalPrice": 85000,
-      "image": "/phone-images/pexels/iphone-7.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -81,7 +425,7 @@
           },
           "price": 85000,
           "originalPrice": 85000,
-          "image": "/phone-images/pexels/iphone-7.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -191,7 +535,7 @@
       "category": "Phones",
       "price": 780000,
       "originalPrice": 780000,
-      "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -210,7 +554,7 @@
           },
           "price": 780000,
           "originalPrice": 780000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -221,7 +565,7 @@
           },
           "price": 850000,
           "originalPrice": 850000,
-          "image": "/phone-images/pexels/iphone-14-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -352,7 +696,7 @@
       "category": "Phones",
       "price": 1000000,
       "originalPrice": 1000000,
-      "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -371,7 +715,7 @@
           },
           "price": 1000000,
           "originalPrice": 1000000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -382,7 +726,7 @@
           },
           "price": 1150000,
           "originalPrice": 1150000,
-          "image": "/phone-images/pexels/iphone-15-pro-max.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -395,7 +739,7 @@
       "category": "Phones",
       "price": 950000,
       "originalPrice": 950000,
-      "image": "/phone-images/pexels/iphone-16.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -414,7 +758,7 @@
           },
           "price": 950000,
           "originalPrice": 950000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -426,7 +770,7 @@
           },
           "price": 980000,
           "originalPrice": 980000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -438,7 +782,7 @@
           },
           "price": 1100000,
           "originalPrice": 1100000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -450,7 +794,7 @@
           },
           "price": 1200000,
           "originalPrice": 1200000,
-          "image": "/phone-images/pexels/iphone-16.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -634,7 +978,7 @@
       "category": "Phones",
       "price": 1880000,
       "originalPrice": 1880000,
-      "image": "/phone-images/pexels/iphone-17-pro.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -655,7 +999,7 @@
           },
           "price": 1880000,
           "originalPrice": 1880000,
-          "image": "/phone-images/pexels/iphone-17-pro.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -888,7 +1232,7 @@
       "category": "Phones",
       "price": 330000,
       "originalPrice": 330000,
-      "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -905,7 +1249,7 @@
           },
           "price": 330000,
           "originalPrice": 330000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -916,7 +1260,7 @@
           },
           "price": 370000,
           "originalPrice": 370000,
-          "image": "/phone-images/pexels/samsung-galaxy-s22.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -970,7 +1314,7 @@
       "category": "Phones",
       "price": 450000,
       "originalPrice": 450000,
-      "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -987,7 +1331,7 @@
           },
           "price": 450000,
           "originalPrice": 450000,
-          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         },
@@ -998,7 +1342,7 @@
           },
           "price": 480000,
           "originalPrice": 480000,
-          "image": "/phone-images/pexels/samsung-galaxy-s23.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }
@@ -1303,7 +1647,7 @@
       "category": "Phones",
       "price": 650000,
       "originalPrice": 650000,
-      "image": "/phone-images/pexels/google-pixel-9.jpg",
+      "image": "/placeholder.svg",
       "rating": 0,
       "reviews": 0,
       "specs": {
@@ -1320,7 +1664,7 @@
           },
           "price": 650000,
           "originalPrice": 650000,
-          "image": "/phone-images/pexels/google-pixel-9.jpg",
+          "image": "/placeholder.svg",
           "unitPhotoPath": null,
           "inStock": true
         }

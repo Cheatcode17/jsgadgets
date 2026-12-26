@@ -11,7 +11,7 @@ const outputPath = join(rootDir, "public", "products.json");
 if (!existsSync(sourcePath)) {
   console.log("Local catalog not found; keeping the committed public catalog snapshot.");
 } else {
-  const source = JSON.parse(await readFile(sourcePath, "utf8"));
+  const source = JSON.parse((await readFile(sourcePath, "utf8")).replace(/^\uFEFF/, ""));
   if (!Array.isArray(source)) throw new TypeError("The local product catalog must be an array");
 
   const publicProducts = getPublicProducts(source);

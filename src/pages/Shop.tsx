@@ -5,6 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import { getCatalogCategories, matchesProductSearch } from "@/data/products";
 import { useSiteData } from "@/contexts/SiteDataContext";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const sortOptions = ["Default", "Price: Low to High", "Price: High to Low", "Top Rated", "Newest"];
 const categoryIcons = {
@@ -121,9 +122,16 @@ const Shop = () => {
 
               <div>
                 <h3 className="mb-3 font-display text-sm font-semibold text-brand-navy">Sort By</h3>
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="w-full rounded-lg border border-border bg-brand-white px-3 py-2 text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue">
-                  {sortOptions.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="h-11 w-full rounded-lg border-border bg-brand-white text-sm text-brand-navy">
+                    <SelectValue placeholder="Sort products" />
+                  </SelectTrigger>
+                  <SelectContent position="popper" className="z-[80] min-w-[var(--radix-select-trigger-width)]">
+                    {sortOptions.map((option) => (
+                      <SelectItem key={option} value={option}>{option}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <Button type="button" variant="outline" size="sm" className="w-full border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-brand-white" onClick={clearFilters}>

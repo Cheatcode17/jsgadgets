@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import ProductImage from "@/components/ProductImage";
 import { getPhoneModelKeyForName, isIPhoneProduct, phoneModels } from "@/data/phoneModels";
 import { createVariantCombinations } from "@/data/productVariants";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const COLORS = ["var(--brand-red)", "var(--brand-blue)", "var(--brand-blue-light)", "var(--brand-navy)"];
 
@@ -777,17 +778,19 @@ const AdminDashboard = () => {
                         {expectedModelKey ? (
                           <label className="mt-3 block space-y-1 font-medium text-foreground">
                             iPhone model
-                            <select
-                              required
+                            <Select
                               value={formState.modelKey || ""}
-                              onChange={(event) => setFormState({ ...formState, modelKey: event.target.value || null })}
-                              className="w-full rounded-lg border border-border bg-muted px-3 py-2 text-sm"
+                              onValueChange={(value) => setFormState({ ...formState, modelKey: value || null })}
                             >
-                              <option value="">Choose matching model</option>
-                              {phoneModels.map((model) => (
-                                <option key={model.model_key} value={model.model_key}>{model.display_name}</option>
-                              ))}
-                            </select>
+                              <SelectTrigger className="h-11 w-full rounded-lg border-border bg-muted text-sm">
+                                <SelectValue placeholder="Choose matching model" />
+                              </SelectTrigger>
+                              <SelectContent position="popper" className="z-[80]">
+                                {phoneModels.map((model) => (
+                                  <SelectItem key={model.model_key} value={model.model_key}>{model.display_name}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
                           </label>
                         ) : (
                           <p className="mt-2">This model is not in the catalog; upload a photo to avoid the placeholder.</p>
